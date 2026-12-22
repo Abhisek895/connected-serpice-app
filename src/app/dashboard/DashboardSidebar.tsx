@@ -96,7 +96,7 @@ export default function DashboardSidebar() {
       )}
 
       {/* ── Nav ── */}
-      <nav className="flex-1 min-h-0 p-3 space-y-0.5 overflow-y-auto">
+      <nav className={`flex-1 min-h-0 p-3 space-y-0.5 ${mobile ? "overflow-y-auto" : "overflow-hidden"}`}>
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = item.href === "/dashboard"

@@ -21,12 +21,12 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="flex flex-col md:flex-row min-h-[100dvh] bg-[#faf8f6] font-sans antialiased overflow-x-hidden">
+    <div className="flex flex-col md:flex-row min-h-[100dvh] md:h-[100dvh] md:overflow-hidden bg-[#faf8f6] font-sans antialiased overflow-x-hidden">
       {/* Sidebar & Mobile Top Navigation */}
       <DashboardSidebar />
       
-      {/* Main Content Viewport */}
-      <main className="flex-1 min-w-0 overflow-y-auto pt-16 pb-24 md:pt-6 md:pb-8">
+      {/* Main Content Viewport — ONLY this scrolls on desktop */}
+      <main className="flex-1 min-w-0 md:h-full overflow-y-auto pt-16 pb-24 md:pt-6 md:pb-8">
         <div className="p-3.5 sm:p-6 md:p-8 max-w-[1600px] mx-auto w-full">
           {children}
         </div>
