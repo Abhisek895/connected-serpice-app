@@ -794,7 +794,7 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
   {
     id: "ascii-pixel",
     title: "ASCII Pixel Eyes 👁️",
-    hasInstantUse: true,
+    hasInstantUse: false,
     defaultData: {
       demoId: "ascii-pixel",
       title: "Your Eyes Tell a Story",

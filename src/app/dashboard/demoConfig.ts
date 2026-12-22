@@ -163,7 +163,7 @@ export const demos: DemoItem[] = [
     image: "/demos/ascii-pixel/thumb_ascii-pixel.jpg",
     icon: Eye,
     borderColor: "border-cyan-300",
-    hasInstantUse: true,
+    hasInstantUse: false,
     price: 2100,
     durationDays: 7
   },
