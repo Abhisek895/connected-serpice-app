@@ -24,6 +24,8 @@ export default function MiniTextArtPreview({
     <div style={{ position: "relative", width: "100%", height: "100%", background: "#000", overflow: "hidden" }}>
       {/* Text pixel layer */}
       <div
+        aria-hidden="true"
+        className="select-none pointer-events-none"
         style={{
           position: "absolute", top: 0, left: 0,
           width: "300%", height: "300%",

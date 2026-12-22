@@ -232,7 +232,7 @@ export default function DashboardDemos({
 
   return (
     <>
-      <div className="bg-gradient-to-r from-rose-50/60 via-purple-50/40 to-slate-50 border border-rose-100/80 -mx-4 sm:mx-0 w-[calc(100%+2rem)] sm:w-full rounded-none sm:rounded-3xl border-x-0 sm:border p-4 sm:p-6 md:p-8 shadow-sm relative overflow-hidden mb-8">
+      <div className="bg-gradient-to-r from-rose-50/60 via-purple-50/40 to-slate-50 border border-rose-100/80 -mx-4 sm:mx-0 w-[calc(100%+2rem)] sm:w-full rounded-none sm:rounded-3xl border-x-0 sm:border p-3 sm:p-6 md:p-8 shadow-sm relative overflow-hidden mb-8">
 
         {/* Toast Notification */}
         <AnimatePresence>
@@ -330,7 +330,7 @@ export default function DashboardDemos({
                 key={demo.id}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.2 }}
-                className={`bg-white rounded-2xl border ${demo.borderColor} shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow`}
+                className={`w-full bg-white rounded-2xl border ${demo.borderColor} shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow`}
               >
                 <div>
                   {/* Image Header */}
