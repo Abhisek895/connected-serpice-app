@@ -2,7 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export type AsciiMode = "color" | "mono";
+export type AsciiMode = "color" | "mono" | "rose" | "gold" | "cyan" | "emerald";
+
+const TINT_RGB: Record<Exclude<AsciiMode, "color" | "mono">, [number, number, number]> = {
+  rose: [255, 92, 138],
+  gold: [251, 191, 36],
+  cyan: [0, 229, 255],
+  emerald: [52, 211, 153],
+};
 
 interface AsciiPixelCanvasProps {
   /** Video URL (defaults to /demos/ascii-pixel/eye.mp4) or image URL */
@@ -125,19 +132,27 @@ export default function AsciiPixelCanvas({
       const baseFontSize = s.compact ? 7 : 10;
       ctx.font = `bold ${baseFontSize}px "Courier New", Courier, monospace`;
       const baseCellW = Math.max(1, ctx.measureText("A").width);
-      const baseCellH = baseFontSize * 1.15;
+      const baseCellH = baseFontSize * 1.1;
 
-      // Adapt column count to viewport width while keeping ultra-dense crisp ASCII pixels
-      const targetCols = Math.max(48, Math.min(s.effectiveCols, Math.floor(wrapW / (s.compact ? 3.2 : 3.8))));
+      // Auto-crop black letterbox bars from portrait videos like eye.mp4
+      // so the actual eyes render BIG and fill the canvas cleanly!
+      const isDefaultEye = effectiveSrc.includes("eye.mp4");
+      const sx = isDefaultEye ? srcW * 0.0 : 0;
+      const sy = isDefaultEye ? srcH * 0.34 : 0;
+      const sw = isDefaultEye ? srcW * 1.0 : srcW;
+      const sh = isDefaultEye ? srcH * 0.32 : srcH;
+
+      // Adapt column count to viewport width for ultra-dense crisp ASCII pixels
+      const targetCols = Math.max(48, Math.min(s.effectiveCols, Math.floor(wrapW / (s.compact ? 3.2 : 4.2))));
       const targetRows = Math.max(
         18,
-        Math.round(targetCols * (srcH / srcW) * (baseCellW / baseCellH))
+        Math.round(targetCols * (sh / sw) * (baseCellW / baseCellH))
       );
 
-      // Size font so the entire ASCII grid fits cleanly inside wrapper while preserving aspect ratio
+      // Fit cropped content generously inside wrapper while preserving aspect ratio
       const cellW = Math.min(wrapW / targetCols, (wrapH / targetRows) * (baseCellW / baseCellH));
       const cellH = cellW * (baseCellH / baseCellW);
-      const fontSize = Math.max(4, Math.floor(cellH * 0.96));
+      const fontSize = Math.max(4, Math.floor(cellH * 0.98));
 
       const drawW = Math.max(1, Math.floor(targetCols * cellW));
       const drawH = Math.max(1, Math.floor(targetRows * cellH));
@@ -156,7 +171,7 @@ export default function AsciiPixelCanvas({
       }
 
       try {
-        offCtx.drawImage(source, 0, 0, targetCols, targetRows);
+        offCtx.drawImage(source, sx, sy, sw, sh, 0, 0, targetCols, targetRows);
       } catch {
         return;
       }
@@ -172,10 +187,11 @@ export default function AsciiPixelCanvas({
       const data = frameData.data;
       const total = targetCols * targetRows;
 
-      // For mono mode (eye.py): compute min/max brightness for cv2.NORM_MINMAX normalization
+      // For mono & tinted modes: compute min/max brightness for crisp normalization
       let minB = 255;
       let maxB = 0;
-      const grays = s.mode === "mono" ? new Uint8Array(total) : null;
+      const isSingleTint = s.mode !== "color";
+      const grays = isSingleTint ? new Uint8Array(total) : null;
 
       if (grays) {
         for (let i = 0; i < total; i++) {
@@ -197,8 +213,8 @@ export default function AsciiPixelCanvas({
       ctx.textBaseline = "top";
       ctx.textAlign = "left";
 
-      if (s.mode === "mono" && grays) {
-        ctx.fillStyle = "#FFFFFF";
+      if (isSingleTint && grays) {
+        const [tr, tg, tb] = s.mode === "mono" ? [255, 255, 255] : TINT_RGB[s.mode as Exclude<AsciiMode, "color" | "mono">];
         for (let y = 0; y < targetRows; y++) {
           const py = y * cellH;
           for (let x = 0; x < targetCols; x++) {
@@ -206,6 +222,8 @@ export default function AsciiPixelCanvas({
             const index = Math.min(maxIndex, Math.max(0, Math.floor((norm / 255) * maxIndex)));
             const ch = s.asciiChars[index];
             if (ch !== " ") {
+              const intensity = 0.35 + 0.65 * (norm / 255);
+              ctx.fillStyle = `rgb(${Math.round(tr * intensity)},${Math.round(tg * intensity)},${Math.round(tb * intensity)})`;
               ctx.fillText(ch, x * cellW, py);
             }
           }

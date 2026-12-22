@@ -135,14 +135,11 @@
     .canvas-shell {
       flex: 1;
       width: 100%;
-      max-width: 1040px;
+      max-width: 1200px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 18px;
-      border: 1px solid rgba(0, 229, 255, 0.18);
       background: #000000;
-      box-shadow: 0 0 60px rgba(0, 229, 255, 0.08), inset 0 0 30px rgba(123, 104, 238, 0.08);
       overflow: hidden;
       min-height: 0;
     }
@@ -386,19 +383,24 @@
         modeIndicator.textContent = (mode === "color" ? "RGB Color ASCII" : "Mono White ASCII") + " · " + targetCols + " cols";
       }
 
+      const isDefaultEye = true;
       function renderFrame() {
         if (!playing) return;
         if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
-          const wrapW = Math.max(120, shell.clientWidth || window.innerWidth - 24);
-          const wrapH = Math.max(120, shell.clientHeight || window.innerHeight - 160);
+          const wrapW = Math.max(120, shell.clientWidth || window.innerWidth - 16);
+          const wrapH = Math.max(120, shell.clientHeight || window.innerHeight - 130);
           ctx.font = 'bold 10px "Courier New", Courier, monospace';
           const baseCellW = Math.max(1, ctx.measureText("A").width);
-          const baseCellH = 11.5;
-          const cols = Math.max(48, Math.min(targetCols, Math.floor(wrapW / 3.8)));
-          const rows = Math.max(18, Math.round(cols * (video.videoHeight / video.videoWidth) * (baseCellW / baseCellH)));
+          const baseCellH = 11.0;
+          const sx = 0;
+          const sy = isDefaultEye ? video.videoHeight * 0.34 : 0;
+          const sw = video.videoWidth;
+          const sh = isDefaultEye ? video.videoHeight * 0.32 : video.videoHeight;
+          const cols = Math.max(48, Math.min(targetCols, Math.floor(wrapW / 4.2)));
+          const rows = Math.max(18, Math.round(cols * (sh / sw) * (baseCellW / baseCellH)));
           const cellW = Math.min(wrapW / cols, (wrapH / rows) * (baseCellW / baseCellH));
           const cellH = cellW * (baseCellH / baseCellW);
-          const fontSize = Math.max(4, Math.floor(cellH * 0.96));
+          const fontSize = Math.max(4, Math.floor(cellH * 0.98));
           const drawW = Math.max(1, Math.floor(cols * cellW));
           const drawH = Math.max(1, Math.floor(rows * cellH));
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -414,7 +416,7 @@
             offscreen.height = rows;
           }
 
-          offCtx.drawImage(video, 0, 0, cols, rows);
+          offCtx.drawImage(video, sx, sy, sw, sh, 0, 0, cols, rows);
           const data = offCtx.getImageData(0, 0, cols, rows).data;
           const maxIndex = ASCII_CHARS.length - 1;
 

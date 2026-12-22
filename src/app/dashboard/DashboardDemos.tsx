@@ -232,7 +232,7 @@ export default function DashboardDemos({
 
   return (
     <>
-      <div className="bg-white border border-slate-200/80 w-full rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm relative overflow-hidden mb-8">
+      <div className="bg-white border-y sm:border border-slate-200/80 -mx-3.5 w-[calc(100%+1.75rem)] sm:mx-0 sm:w-full rounded-none sm:rounded-3xl px-0 py-4 sm:p-6 md:p-8 shadow-sm relative overflow-hidden mb-8">
 
         {/* Toast Notification */}
         <AnimatePresence>
@@ -252,7 +252,7 @@ export default function DashboardDemos({
         {/* Decorative blur */}
         <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 w-64 h-64 bg-rose-200/30 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+        <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 px-3.5 sm:px-0">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="bg-rose-100 text-rose-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
@@ -330,7 +330,7 @@ export default function DashboardDemos({
                 key={demo.id}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.2 }}
-                className={`w-full bg-white rounded-2xl border ${demo.borderColor} shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow`}
+                className={`w-full bg-white rounded-none sm:rounded-2xl border-y sm:border ${demo.borderColor} shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow`}
               >
                 <div>
                   {/* Image Header */}

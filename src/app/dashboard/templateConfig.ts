@@ -855,11 +855,11 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
           },
           {
             key: "asciiMode",
-            label: "Default ASCII Mode (color or mono)",
+            label: "ASCII Color Theme",
             type: "text",
             placeholder: "color",
-            hint: "Type 'color' for RGB colour ASCII or 'mono' for classic white ASCII.",
-            presetSuggestions: ["color", "mono"],
+            hint: "Choose: color (original RGB), rose, gold, cyan, emerald, or mono (white).",
+            presetSuggestions: ["color", "rose", "gold", "cyan", "emerald", "mono"],
           },
           {
             key: "_audio",

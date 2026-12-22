@@ -29,8 +29,19 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
     media = [],
   } = props;
 
-  const initialMode: AsciiMode = customData?.asciiMode === "mono" ? "mono" : "color";
+  const validModes: AsciiMode[] = ["color", "rose", "gold", "cyan", "emerald", "mono"];
+  const rawMode = String(customData?.asciiMode || "color").toLowerCase() as AsciiMode;
+  const initialMode: AsciiMode = validModes.includes(rawMode) ? rawMode : "color";
   const initialCols = Number(customData?.asciiCols) || (initialMode === "color" ? 160 : 180);
+
+  const COLOR_SWATCHES: Array<{ id: AsciiMode; label: string; dot: string }> = [
+    { id: "color", label: "RGB", dot: "bg-gradient-to-tr from-amber-300 via-rose-400 to-cyan-300" },
+    { id: "rose", label: "Rose", dot: "bg-[#ff5c8a]" },
+    { id: "gold", label: "Gold", dot: "bg-[#fbbf24]" },
+    { id: "cyan", label: "Cyan", dot: "bg-[#00e5ff]" },
+    { id: "emerald", label: "Mint", dot: "bg-[#34d399]" },
+    { id: "mono", label: "White", dot: "bg-white" },
+  ];
 
   const [stage, setStage] = useState<"cover" | "ascii">("cover");
   const [showLetter, setShowLetter] = useState(false);
@@ -217,28 +228,22 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="fixed inset-0 z-20 flex flex-col items-center justify-center bg-black px-3 pt-3 pb-24 gap-2.5"
+            className="fixed inset-0 z-20 flex flex-col items-center justify-center bg-black px-2 pt-2 pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] gap-2"
           >
-            <div className="w-full max-w-5xl flex items-center justify-between gap-2 text-xs text-slate-300">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/85 border border-cyan-400/30 text-[11px] text-cyan-300">
-                {mode === "color" ? "RGB Color ASCII" : "Mono White ASCII"} · {cols} cols
-              </span>
-              <div className="flex items-center gap-2">
-                {resolvedAudio && (
-                  <button
-                    type="button"
-                    onClick={handleToggleAudio}
-                    className="p-1.5 rounded-full bg-slate-900/80 border border-slate-700 text-cyan-300 hover:border-cyan-400/60 transition cursor-pointer"
-                    aria-label={isMuted ? "Unmute audio" : "Mute audio"}
-                  >
-                    {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                  </button>
-                )}
-                <span className="hidden sm:inline text-[11px] text-slate-500">Live Canvas Engine</span>
-              </div>
+            <div className="w-full max-w-6xl flex items-center justify-end gap-2 px-2">
+              {resolvedAudio && (
+                <button
+                  type="button"
+                  onClick={handleToggleAudio}
+                  className="p-2 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 transition cursor-pointer"
+                  aria-label={isMuted ? "Unmute audio" : "Mute audio"}
+                >
+                  {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                </button>
+              )}
             </div>
 
-            <div className="flex-1 w-full max-w-5xl min-h-0 flex items-center justify-center rounded-2xl border border-cyan-400/20 bg-black shadow-[0_0_60px_rgba(0,229,255,0.08)] overflow-hidden">
+            <div className="flex-1 w-full max-w-6xl min-h-0 flex items-center justify-center bg-black overflow-hidden">
               <AsciiPixelCanvas
                 src={mediaUrl}
                 mode={mode}
@@ -248,31 +253,26 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
               />
             </div>
 
-            {/* Floating Control Bar */}
-            <div className="fixed bottom-16 left-1/2 -translate-x-1/2 flex flex-wrap items-center justify-center gap-2 px-3 py-2 rounded-full bg-slate-950/90 backdrop-blur-md border border-slate-700/60 z-30 max-w-[calc(100vw-24px)]">
-              <button
-                type="button"
-                onClick={() => setMode("color")}
-                className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition cursor-pointer ${
-                  mode === "color"
-                    ? "bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950"
-                    : "bg-slate-900 text-slate-200 border border-slate-700"
-                }`}
-              >
-                Color RGB
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode("mono")}
-                className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold transition cursor-pointer ${
-                  mode === "mono"
-                    ? "bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950"
-                    : "bg-slate-900 text-slate-200 border border-slate-700"
-                }`}
-              >
-                Mono White
-              </button>
-              <label className="hidden sm:inline-flex items-center gap-1.5 text-[10px] text-slate-400 px-1">
+            {/* Minimal Floating Color & Message Bar */}
+            <div className="fixed bottom-[max(3.75rem,calc(env(safe-area-inset-bottom)+3rem))] left-1/2 -translate-x-1/2 flex flex-wrap items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-zinc-950/90 backdrop-blur-md border border-white/15 z-30 max-w-[calc(100vw-16px)]">
+              {COLOR_SWATCHES.map((sw) => (
+                <button
+                  key={sw.id}
+                  type="button"
+                  title={sw.label}
+                  aria-label={`Color theme ${sw.label}`}
+                  onClick={() => setMode(sw.id)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium transition cursor-pointer ${
+                    mode === sw.id
+                      ? "bg-white text-black"
+                      : "text-zinc-300 hover:bg-white/10"
+                  }`}
+                >
+                  <span className={`w-2.5 h-2.5 rounded-full ${sw.dot}`} />
+                  <span className="hidden sm:inline">{sw.label}</span>
+                </button>
+              ))}
+              <label className="hidden md:inline-flex items-center gap-1.5 text-[10px] text-zinc-400 px-2 border-l border-white/10 ml-1">
                 <span>Pixels</span>
                 <input
                   type="range"
@@ -280,15 +280,15 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
                   max={220}
                   value={cols}
                   onChange={(e) => setCols(Number(e.target.value))}
-                  className="w-24 accent-cyan-400 cursor-pointer"
+                  className="w-20 accent-white cursor-pointer"
                 />
               </label>
               <button
                 type="button"
                 onClick={() => setShowLetter(true)}
-                className="px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-cyan-400/15 border border-cyan-400/55 text-cyan-300 hover:bg-cyan-400/25 transition cursor-pointer"
+                className="ml-1 px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-white/15 border border-white/25 text-white hover:bg-white/25 transition cursor-pointer"
               >
-                Read My Message
+                Read Letter
               </button>
             </div>
           </motion.section>
