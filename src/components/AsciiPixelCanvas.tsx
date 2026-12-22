@@ -22,7 +22,7 @@ interface AsciiPixelCanvasProps {
 }
 
 const DEFAULT_VIDEO_SRC = "/demos/ascii-pixel/eye.mp4";
-const DEFAULT_ASCII_CHARS = " .:-=+*#%@";
+const DEFAULT_ASCII_CHARS = " .,:;-=+*#%@";
 
 function isVideoSource(url: string): boolean {
   const clean = url.split("?")[0].split("#")[0].toLowerCase();
@@ -55,7 +55,7 @@ export default function AsciiPixelCanvas({
   const redrawRef = useRef<(() => void) | null>(null);
   const [hasError, setHasError] = useState(false);
 
-  const effectiveCols = cols ?? (compact ? 58 : mode === "color" ? 110 : 140);
+  const effectiveCols = cols ?? (compact ? 72 : mode === "color" ? 160 : 180);
   const effectiveSrc = src && src.trim() ? src.trim() : DEFAULT_VIDEO_SRC;
 
   // Keep live render settings in refs to avoid reloading video on UI changes
@@ -127,8 +127,8 @@ export default function AsciiPixelCanvas({
       const baseCellW = Math.max(1, ctx.measureText("A").width);
       const baseCellH = baseFontSize * 1.15;
 
-      // Adapt column count on very small screens while staying true to colour_eye.py / eye.py
-      const targetCols = Math.max(36, Math.min(s.effectiveCols, Math.floor(wrapW / (s.compact ? 4 : 5.2))));
+      // Adapt column count to viewport width while keeping ultra-dense crisp ASCII pixels
+      const targetCols = Math.max(48, Math.min(s.effectiveCols, Math.floor(wrapW / (s.compact ? 3.2 : 3.8))));
       const targetRows = Math.max(
         18,
         Math.round(targetCols * (srcH / srcW) * (baseCellW / baseCellH))
@@ -211,18 +211,23 @@ export default function AsciiPixelCanvas({
           }
         }
       } else {
-        // Color mode (colour_eye.py): preserve original pixel RGB color
+        // Color mode (colour_eye.py): preserve original pixel RGB with subtle vibrancy & highlight lift
         for (let y = 0; y < targetRows; y++) {
           const py = y * cellH;
           for (let x = 0; x < targetCols; x++) {
             const p = (y * targetCols + x) * 4;
-            const r = data[p];
-            const g = data[p + 1];
-            const b = data[p + 2];
+            let r = data[p];
+            let g = data[p + 1];
+            let b = data[p + 2];
             const brightness = 0.299 * r + 0.587 * g + 0.114 * b;
             const index = Math.min(maxIndex, Math.max(0, Math.floor((brightness / 255) * maxIndex)));
             const ch = s.asciiChars[index];
             if (ch !== " ") {
+              // Subtle OLED vibrancy boost so iris colors glow naturally on pure black
+              const boost = 1.18;
+              r = Math.min(255, Math.round(brightness + (r - brightness) * boost));
+              g = Math.min(255, Math.round(brightness + (g - brightness) * boost));
+              b = Math.min(255, Math.round(brightness + (b - brightness) * boost));
               ctx.fillStyle = `rgb(${r},${g},${b})`;
               ctx.fillText(ch, x * cellW, py);
             }

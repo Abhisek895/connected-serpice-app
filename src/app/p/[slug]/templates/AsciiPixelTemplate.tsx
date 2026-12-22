@@ -30,12 +30,12 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
   } = props;
 
   const initialMode: AsciiMode = customData?.asciiMode === "mono" ? "mono" : "color";
-  const initialCols = Number(customData?.asciiCols) || (initialMode === "color" ? 110 : 140);
+  const initialCols = Number(customData?.asciiCols) || (initialMode === "color" ? 160 : 180);
 
   const [stage, setStage] = useState<"cover" | "ascii">("cover");
   const [showLetter, setShowLetter] = useState(false);
   const [mode, setMode] = useState<AsciiMode>(initialMode);
-  const [cols, setCols] = useState<number>(Math.max(60, Math.min(150, initialCols)));
+  const [cols, setCols] = useState<number>(Math.max(80, Math.min(220, initialCols)));
   const [typedText, setTypedText] = useState("");
   const [accepted, setAccepted] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -154,37 +154,57 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
         <audio ref={audioRef} src={resolvedAudio} loop preload="auto" muted={isMuted} />
       )}
 
-      {/* Stage 1: Cover Screen */}
+      {/* Stage 1: Cover Screen with live breathing ASCII eye behind it */}
       <AnimatePresence>
         {stage === "cover" && (
           <motion.section
             key="cover"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.55 }}
-            className="fixed inset-0 z-10 flex flex-col items-center justify-center px-6 text-center"
+            transition={{ duration: 0.6 }}
+            className="fixed inset-0 z-10 flex flex-col items-center justify-center px-6 text-center overflow-hidden"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.14em] uppercase text-cyan-300 bg-cyan-400/10 border border-cyan-400/35 mb-5">
-              <Eye className="w-3.5 h-3.5" />
-              For {displayRecipient}
+            {/* Soft live ASCII backdrop so the screen feels alive immediately */}
+            <div className="pointer-events-none absolute inset-0 opacity-45 scale-105">
+              <AsciiPixelCanvas
+                src={mediaUrl}
+                mode={mode}
+                cols={Math.min(cols, 130)}
+                playing={!showLetter}
+                className="w-full h-full"
+              />
             </div>
-            <h1
-              className="text-4xl sm:text-6xl font-bold leading-tight mb-3 bg-gradient-to-br from-cyan-300 via-slate-100 to-indigo-400 bg-clip-text text-transparent"
-              style={{ fontFamily: '"Playfair Display", Georgia, serif' }}
-            >
-              {displayTitle}
-            </h1>
-            <p className="text-sm sm:text-base text-slate-400 max-w-md leading-relaxed mb-8">
-              Every pixel turns into a character — and every frame reminds me of you. Tap below to reveal the colourful ASCII experience.
-            </p>
-            <button
-              type="button"
-              onClick={handleReveal}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-bold text-sm text-slate-950 bg-gradient-to-r from-cyan-400 to-indigo-500 border border-cyan-300/60 shadow-[0_0_32px_rgba(0,229,255,0.35)] hover:shadow-[0_0_44px_rgba(0,229,255,0.55)] hover:-translate-y-0.5 active:scale-95 transition cursor-pointer"
-            >
-              <Heart className="w-4 h-4 fill-slate-950 text-slate-950" />
-              Tap to Reveal
-            </button>
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 48%, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0.95) 100%)",
+              }}
+            />
+
+            <div className="relative z-10 flex flex-col items-center max-w-lg">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase text-cyan-200 bg-black/55 backdrop-blur-md border border-cyan-300/35 mb-5">
+                <Eye className="w-3.5 h-3.5" />
+                For {displayRecipient}
+              </div>
+              <h1
+                className="text-4xl sm:text-6xl font-bold leading-[1.12] mb-3 text-white drop-shadow-[0_4px_24px_rgba(0,229,255,0.28)]"
+                style={{ fontFamily: '"Playfair Display", Georgia, serif' }}
+              >
+                {displayTitle}
+              </h1>
+              <p className="text-sm sm:text-base text-slate-200/85 max-w-md leading-relaxed mb-8">
+                Every pixel becomes a living character. Open the canvas to watch it come alive in full colour.
+              </p>
+              <button
+                type="button"
+                onClick={handleReveal}
+                className="inline-flex items-center gap-2.5 px-8 py-4 min-h-[50px] rounded-full font-bold text-sm text-slate-950 bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-300 border border-white/60 shadow-[0_0_40px_rgba(0,229,255,0.4)] hover:shadow-[0_0_54px_rgba(0,229,255,0.6)] hover:-translate-y-0.5 active:scale-95 transition cursor-pointer"
+              >
+                <Heart className="w-4 h-4 fill-slate-950 text-slate-950" />
+                Open Canvas
+              </button>
+            </div>
           </motion.section>
         )}
       </AnimatePresence>
@@ -253,14 +273,14 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
                 Mono White
               </button>
               <label className="hidden sm:inline-flex items-center gap-1.5 text-[10px] text-slate-400 px-1">
-                <span>Detail</span>
+                <span>Pixels</span>
                 <input
                   type="range"
-                  min={60}
-                  max={150}
+                  min={80}
+                  max={220}
                   value={cols}
                   onChange={(e) => setCols(Number(e.target.value))}
-                  className="w-20 accent-cyan-400 cursor-pointer"
+                  className="w-24 accent-cyan-400 cursor-pointer"
                 />
               </label>
               <button
