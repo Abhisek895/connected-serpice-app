@@ -91,10 +91,10 @@ export default function ImageCropModal({
           onClick={onCancel}
         />
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-xl bg-slate-900 border border-slate-700/70 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]"
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.98 }}
+          className="relative w-full h-[100dvh] max-w-none max-h-[100dvh] bg-slate-900 border-0 rounded-none shadow-2xl overflow-hidden overscroll-none z-10 flex flex-col"
         >
           <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-slate-900/60">
             <div className="flex items-center gap-2.5">
@@ -117,10 +117,10 @@ export default function ImageCropModal({
             </button>
           </div>
 
-          <div className="relative w-full bg-black/95 flex-1 min-h-[280px] sm:min-h-[340px]">
+          <div className="relative w-full bg-black flex-1 min-h-0 overflow-hidden">
             <Cropper
               src={imageSrc}
-              style={{ height: '100%', width: '100%', minHeight: '280px' }}
+              style={{ height: '100%', width: '100%' }}
               initialAspectRatio={initialAspect === -1 ? NaN : (initialAspect === 0 ? NaN : initialAspect)}
               guides={true}
               ref={cropperRef}
@@ -142,7 +142,7 @@ export default function ImageCropModal({
             />
           </div>
 
-          <div className="px-5 py-4 space-y-3.5 border-t border-slate-800 bg-slate-900/90">
+          <div className="shrink-0 relative z-10 px-4 sm:px-5 py-3.5 pb-safe space-y-3 border-t border-slate-800 bg-slate-900">
             <div className="flex items-center justify-between gap-2 overflow-x-auto pb-1 scrollbar-none">
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Aspect:</span>
               <div className="flex gap-1.5 flex-1 justify-end">
