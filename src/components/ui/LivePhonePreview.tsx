@@ -416,6 +416,7 @@ export default function LivePhonePreview({ demoId, formValues, defaultData, curr
   const isPuja = demoId === "durga-puja" || demoId === "puja";
   const isAsciiPixel = demoId === "ascii-pixel";
   const asciiMode = (formValues["asciiMode"] || defaultData["asciiMode"] || "color").toLowerCase() === "mono" ? "mono" : "color";
+  const asciiRotate = Number(formValues["asciiRotate"] || defaultData["asciiRotate"] || 0) || 0;
   const asciiMediaUrl = formValues["_photo"] || formValues["_photo1"] || formValues["photoUrl"] || defaultData["_photo"] || defaultData["photo"] || "/demos/ascii-pixel/eye.mp4";
 
   const displayTitle = formValues["title"] || defaultData["title"] || "A Surprise For You... 😊";
@@ -510,6 +511,7 @@ export default function LivePhonePreview({ demoId, formValues, defaultData, curr
               <AsciiPixelCanvas
                 src={asciiMediaUrl}
                 mode={asciiMode}
+                rotation={asciiRotate}
                 compact
                 className="w-full h-full"
               />

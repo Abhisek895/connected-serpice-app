@@ -26,6 +26,8 @@ interface AsciiPixelCanvasProps {
   className?: string;
   /** Compact mode for small phone/card previews */
   compact?: boolean;
+  /** Optional rotation in degrees (0, 90, 180, 270) */
+  rotation?: number;
 }
 
 const DEFAULT_VIDEO_SRC = "/demos/ascii-pixel/eye.mp4";
@@ -54,6 +56,7 @@ export default function AsciiPixelCanvas({
   playing = true,
   className = "",
   compact = false,
+  rotation = 0,
 }: AsciiPixelCanvasProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -347,7 +350,11 @@ export default function AsciiPixelCanvas({
       ref={wrapperRef}
       className={`relative flex items-center justify-center bg-black overflow-hidden ${className}`}
     >
-      <canvas ref={canvasRef} className="block max-w-full max-h-full select-none" />
+      <canvas
+        ref={canvasRef}
+        className="block max-w-full max-h-full select-none transition-transform duration-300"
+        style={rotation ? { transform: `rotate(${rotation}deg)` } : undefined}
+      />
       {hasError && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/90 text-cyan-300 font-mono text-xs text-center p-4">
           Unable to load ASCII media preview. Check that the photo or video URL is valid.

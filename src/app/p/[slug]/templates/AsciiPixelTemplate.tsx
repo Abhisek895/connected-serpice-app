@@ -34,6 +34,7 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
   const rawMode = String(customData?.asciiMode || "color").toLowerCase() as AsciiMode;
   const initialMode: AsciiMode = validModes.includes(rawMode) ? rawMode : "color";
   const initialCols = Number(customData?.asciiCols) || 220;
+  const rotation = Number(customData?.asciiRotate || 0) || 0;
 
   const [stage, setStage] = useState<"cover" | "ascii">("cover");
   const [showLetter, setShowLetter] = useState(false);
@@ -173,6 +174,7 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
                 src={mediaUrl}
                 mode={mode}
                 cols={Math.min(cols, 130)}
+                rotation={rotation}
                 playing={!showLetter}
                 className="w-full h-full"
               />
@@ -240,6 +242,7 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
                 src={mediaUrl}
                 mode={mode}
                 cols={cols}
+                rotation={rotation}
                 playing={!showLetter}
                 className="w-full h-full"
               />

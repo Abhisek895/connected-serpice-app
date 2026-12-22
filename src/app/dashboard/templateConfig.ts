@@ -805,6 +805,7 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
       loveMessage: "Every pixel tells a story, one character at a time — and somehow every frame still reminds me of your eyes.\n\nThank you for bringing colour into my black-and-white moments.",
       asciiMode: "color",
       asciiCols: "220",
+      asciiRotate: "0",
       hasDefaultMusic: true,
       audioUrl: "/demos/ascii-pixel/eye.mp3",
     },
@@ -854,6 +855,14 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
             type: "file-image",
             accept: "image/*,video/*",
             hint: "Upload a photo or a short video (max 2MB). Leave empty to use the signature looping eye ASCII animation.",
+          },
+          {
+            key: "asciiRotate",
+            label: "Rotate Media (degrees)",
+            type: "text",
+            placeholder: "0",
+            hint: "Use 90, 180, or 270 if your uploaded photo or video looks sideways.",
+            presetSuggestions: ["0", "90", "180", "270"],
           },
           {
             key: "_audio",
