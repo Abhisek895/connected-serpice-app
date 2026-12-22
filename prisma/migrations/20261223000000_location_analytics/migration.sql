@@ -1,15 +1,15 @@
 ALTER TABLE "User"
-  ADD COLUMN "signupCountry" TEXT,
-  ADD COLUMN "signupCity" TEXT,
-  ADD COLUMN "signupLatitude" DOUBLE PRECISION,
-  ADD COLUMN "signupLongitude" DOUBLE PRECISION;
+  ADD COLUMN IF NOT EXISTS "signupCountry" TEXT,
+  ADD COLUMN IF NOT EXISTS "signupCity" TEXT,
+  ADD COLUMN IF NOT EXISTS "signupLatitude" DOUBLE PRECISION,
+  ADD COLUMN IF NOT EXISTS "signupLongitude" DOUBLE PRECISION;
 
 ALTER TABLE "Response"
-  ADD COLUMN "latitude" DOUBLE PRECISION,
-  ADD COLUMN "longitude" DOUBLE PRECISION;
+  ADD COLUMN IF NOT EXISTS "latitude" DOUBLE PRECISION,
+  ADD COLUMN IF NOT EXISTS "longitude" DOUBLE PRECISION;
 
-CREATE INDEX "User_signupCountry_signupCity_idx"
+CREATE INDEX IF NOT EXISTS "User_signupCountry_signupCity_idx"
   ON "User"("signupCountry", "signupCity");
 
-CREATE INDEX "Response_country_city_idx"
+CREATE INDEX IF NOT EXISTS "Response_country_city_idx"
   ON "Response"("country", "city");

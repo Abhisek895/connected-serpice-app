@@ -20,7 +20,7 @@ function LoginForm() {
   useEffect(() => {
     const errorParam = searchParams.get("error");
     if (errorParam === "OAuthSignin" || errorParam === "OAuthCallback" || errorParam === "invalid_client") {
-      setError("Google Sign-In is not configured with real OAuth keys in .env yet. Please sign in using your Email & Password instead!");
+      setError("Google sign-in isn't configured yet. Sign in with your email and password instead.");
     } else if (errorParam) {
       setError("Authentication failed. Please check your credentials and try again.");
     }
@@ -83,7 +83,7 @@ function LoginForm() {
 
   return (
     <div className="min-h-[100dvh] bg-[#faf8f6] flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8 relative overflow-hidden">
+      <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8 relative overflow-hidden">
         {/* Top Decorative Line */}
         <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-rose-400 via-pink-500 to-rose-600" />
 
@@ -99,36 +99,36 @@ function LoginForm() {
 
         {/* Success Alert */}
         {successMsg && (
-          <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-3 text-emerald-800 text-xs font-medium">
+          <div className="mb-6 p-3 sm:p-4 bg-emerald-50 border border-emerald-200 rounded-xl sm:rounded-2xl flex items-start gap-2.5 sm:gap-3 text-emerald-800 text-xs font-medium">
             <ShieldCheck className="w-5 h-5 text-emerald-600 flex-shrink-0" />
-            <span>{successMsg}</span>
+            <span className="min-w-0 break-words leading-relaxed">{successMsg}</span>
           </div>
         )}
 
         {/* Error Alert */}
         {error && (
-          <div className="mb-6 p-4 bg-rose-50 border border-rose-200 rounded-2xl space-y-3">
-            <div className="flex items-center gap-3 text-rose-700 text-xs font-medium">
-              <AlertCircle className="w-5 h-5 text-rose-500 flex-shrink-0" />
-              <span>{error}</span>
+          <div className="mb-6 p-3 sm:p-4 bg-rose-50 border border-rose-200 rounded-xl sm:rounded-2xl space-y-3">
+            <div className="flex items-start gap-2.5 sm:gap-3 text-rose-700 text-xs font-medium">
+              <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 mt-0.5 text-rose-500 flex-shrink-0" />
+              <span className="min-w-0 break-words leading-relaxed">{error}</span>
             </div>
             {(error.toLowerCase().includes("no account found") || error.toLowerCase().includes("no user found")) && (
-              <div className="pt-2.5 border-t border-rose-200/80 flex items-center justify-between">
-                <span className="text-xs text-rose-800 font-bold">New to OurStory?</span>
+              <div className="pt-2.5 border-t border-rose-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+                <span className="text-xs text-rose-800 font-bold leading-snug">New to OurStory?</span>
                 <Link
                   href={`/register${email ? `?email=${encodeURIComponent(email)}` : ""}`}
-                  className="px-3.5 py-1.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-sm"
+                  className="w-full sm:w-auto px-3.5 py-2 sm:py-1.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 shadow-sm whitespace-nowrap"
                 >
                   Create Account <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             )}
             {(error.toLowerCase().includes("credentials") || error.toLowerCase().includes("password") || error.toLowerCase().includes("failed")) && (
-              <div className="pt-2.5 border-t border-rose-200/80 flex items-center justify-between">
-                <span className="text-xs text-rose-800 font-bold">Forgot your password?</span>
+              <div className="pt-2.5 border-t border-rose-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+                <span className="text-xs text-rose-800 font-bold leading-snug">Forgot your password?</span>
                 <Link
                   href={`/forgot-password${email ? `?email=${encodeURIComponent(email)}` : ""}`}
-                  className="px-3.5 py-1.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-sm"
+                  className="w-full sm:w-auto px-3.5 py-2 sm:py-1.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 shadow-sm whitespace-nowrap"
                 >
                   Reset with OTP <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
