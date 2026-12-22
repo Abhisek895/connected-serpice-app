@@ -230,6 +230,78 @@ export async function getLocalAdminGrowth() {
   return growth;
 }
 
+export async function getAdminLocationAnalytics(days = 30) {
+  const session = await checkAuth();
+  const role = (session?.user as any)?.role;
+  if (!["admin", "super_admin"].includes(role)) throw new Error("Unauthorized");
+
+  const rangeDays = [7, 30, 90].includes(days) ? days : 30;
+  const since = new Date(Date.now() - rangeDays * 24 * 60 * 60 * 1000);
+  const recipientWhere = { action: "VIEWED", isHuman: true, createdAt: { gte: since } };
+  const senderWhere = { createdAt: { gte: since } };
+
+  const [recipientViews, locatedRecipientViews, newSenders, locatedSenders, recipientGroups, senderGroups, recipientCountryGroups, senderCountryGroups] = await Promise.all([
+    prisma.response.count({ where: recipientWhere }),
+    prisma.response.count({ where: { ...recipientWhere, country: { not: null } } }),
+    prisma.user.count({ where: senderWhere }),
+    prisma.user.count({ where: { ...senderWhere, signupCountry: { not: null } } }),
+    prisma.response.groupBy({
+      by: ["country", "city", "latitude", "longitude"],
+      where: { ...recipientWhere, country: { not: null } },
+      _count: { country: true },
+      orderBy: { _count: { country: "desc" } },
+      take: 100,
+    }),
+    prisma.user.groupBy({
+      by: ["signupCountry", "signupCity", "signupLatitude", "signupLongitude"],
+      where: { ...senderWhere, signupCountry: { not: null } },
+      _count: { signupCountry: true },
+      orderBy: { _count: { signupCountry: "desc" } },
+      take: 100,
+    }),
+    prisma.response.groupBy({
+      by: ["country"],
+      where: { ...recipientWhere, country: { not: null } },
+      _count: { country: true },
+    }),
+    prisma.user.groupBy({
+      by: ["signupCountry"],
+      where: { ...senderWhere, signupCountry: { not: null } },
+      _count: { signupCountry: true },
+    }),
+  ]);
+
+  const recipientLocations = recipientGroups.map((group) => ({
+    country: group.country,
+    city: group.city,
+    latitude: group.latitude,
+    longitude: group.longitude,
+    count: group._count.country,
+  }));
+  const senderLocations = senderGroups.map((group) => ({
+    country: group.signupCountry,
+    city: group.signupCity,
+    latitude: group.signupLatitude,
+    longitude: group.signupLongitude,
+    count: group._count.signupCountry,
+  }));
+
+  return {
+    rangeDays,
+    recipientViews,
+    locatedRecipientViews,
+    recipientCoverage: recipientViews ? Math.round((locatedRecipientViews / recipientViews) * 100) : 0,
+    newSenders,
+    locatedSenders,
+    senderCoverage: newSenders ? Math.round((locatedSenders / newSenders) * 100) : 0,
+    recipientCountries: recipientCountryGroups.length,
+    senderCountries: senderCountryGroups.length,
+    recipientLocations,
+    senderLocations,
+    ageGroupStatus: "not-collected" as const,
+  };
+}
+
 // ─── Users ───────────────────────────────────────────────────────────────────
 export async function updateUserPlatformAdminAction(id: string, platform: string) {
   await checkAuth();

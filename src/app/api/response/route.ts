@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { recordResponse } from "@/lib/analytics/recordResponse";
+import { getApproximateLocation } from "@/lib/analytics/approximateLocation";
 import { z } from "zod";
 
 // Input validation schema
@@ -27,9 +28,14 @@ export async function POST(request: Request) {
     const ipAddress = request.headers.get("x-forwarded-for") || 
                       request.headers.get("x-real-ip") || 
                       "unknown-ip";
+    const location = result.data.action === "VIEWED" ? getApproximateLocation(request.headers) : null;
 
     const response = await recordResponse({
       ...result.data,
+      country: location?.country ?? null,
+      city: location?.city ?? null,
+      latitude: location?.latitude ?? null,
+      longitude: location?.longitude ?? null,
       ipAddress,
     });
 

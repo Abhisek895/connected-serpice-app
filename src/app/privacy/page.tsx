@@ -39,7 +39,10 @@ export default function PrivacyPage() {
           <p>
             When you create an account or build a page on OurStory, we collect the information you
             provide, such as your name, email address, custom messages, uploaded photos/audio/video,
-            and recipient responses recorded on links you share.
+            and recipient responses recorded on links you share. We also receive an approximate
+            country, city, and rounded location coordinate from the network provider when an account
+            is created or a shared page is viewed. This is an IP-based estimate, not precise device
+            GPS. We do not collect or infer age group information.
           </p>
         </section>
 
@@ -47,7 +50,9 @@ export default function PrivacyPage() {
           <h2 className="text-lg font-semibold text-slate-900">2. How We Use Your Data</h2>
           <p>
             We use your information solely to generate and host your shared pages, deliver payment
-            confirmations and response notifications, prevent abuse, and improve platform reliability.
+            confirmations and response notifications, prevent abuse, improve platform reliability,
+            and review aggregate signup and page-view geography. Location is stored at coarse
+            precision for aggregate analytics; raw IP addresses are not stored in response records.
             We do not sell your personal information to third parties.
           </p>
         </section>

@@ -21,6 +21,7 @@ import {
   Menu,
   X,
   Database,
+  MapPinned,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAdminAuth } from "./AdminAuthProvider";
@@ -39,6 +40,7 @@ export default function AdminSidebar() {
 
   const navItems = [
     { name: "Overview", href: "/admin/overview", icon: LayoutDashboard, roles: ["admin", "super_admin", "moderator"] },
+    { name: "Locations", href: "/admin/locations", icon: MapPinned, roles: ["admin", "super_admin"] },
     { name: "Users", href: "/admin/users", icon: Users, roles: ["admin", "super_admin"] },
     { name: "Pricing & Themes", href: "/admin/themes", icon: Tag, roles: ["admin", "super_admin"] },
     { name: "Coupons", href: "/admin/coupons", icon: Ticket, roles: ["admin", "super_admin"] },

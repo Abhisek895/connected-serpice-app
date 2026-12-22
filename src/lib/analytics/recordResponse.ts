@@ -6,15 +6,17 @@ export interface RecordResponseParams {
   action: string;
   device?: string;
   browser?: string;
-  country?: string;
-  city?: string;
+  country?: string | null;
+  city?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   metadata?: any;
   trackingToken?: string;
   ipAddress?: string; // Used for idempotency fallback if token missing
 }
 
 export async function recordResponse(params: RecordResponseParams) {
-  const { eventId, action, device, browser, country, city, metadata, trackingToken, ipAddress } = params;
+  const { eventId, action, device, browser, country, city, latitude, longitude, metadata, trackingToken, ipAddress } = params;
 
   try {
     let trackingHash = null;
@@ -59,6 +61,8 @@ export async function recordResponse(params: RecordResponseParams) {
         browser,
         country,
         city,
+        latitude,
+        longitude,
         metadata,
         trackingHash,
         sessionExpiry,

@@ -3,6 +3,7 @@
 import { headers } from "next/headers"
 import { prisma } from "@/lib/prisma"
 import { recordResponse } from "@/lib/analytics/recordResponse"
+import { getApproximateLocation } from "@/lib/analytics/approximateLocation"
 import { sendReceiverActionEmail } from "@/lib/email"
 
 export async function recordResponseAction(slug: string, action: string, metadata?: string) {
@@ -33,6 +34,7 @@ export async function recordResponseAction(slug: string, action: string, metadat
 
     const headersList = await headers();
     const ipAddress = headersList.get("x-forwarded-for") || headersList.get("x-real-ip") || "anonymous";
+    const location = action === "VIEWED" ? getApproximateLocation(headersList) : null;
 
     const response = await recordResponse({
       eventId: event.id,
@@ -40,6 +42,10 @@ export async function recordResponseAction(slug: string, action: string, metadat
       metadata: parsedMetadata,
       device: "Desktop/Mobile",
       browser: "Web Browser",
+      country: location?.country,
+      city: location?.city,
+      latitude: location?.latitude,
+      longitude: location?.longitude,
       ipAddress: ipAddress,
     });
 

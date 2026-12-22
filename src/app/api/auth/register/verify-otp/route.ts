@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getApproximateLocation } from "@/lib/analytics/approximateLocation";
 import bcrypt from "bcryptjs";
 
 export async function POST(req: Request) {
@@ -94,6 +95,7 @@ export async function POST(req: Request) {
 
     // Hash password & create user
     const hashedPassword = await bcrypt.hash(password, 10);
+    const signupLocation = getApproximateLocation(req.headers);
     const newUser = await prisma.user.create({
       data: {
         email: cleanEmail,
@@ -101,6 +103,10 @@ export async function POST(req: Request) {
         name: name?.trim() || cleanEmail.split("@")[0],
         plan: "FREE",
         platform: detectedPlatform,
+        signupCountry: signupLocation.country,
+        signupCity: signupLocation.city,
+        signupLatitude: signupLocation.latitude,
+        signupLongitude: signupLocation.longitude,
         ...(referredById ? { referredById } : {}),
       } as any,
     });

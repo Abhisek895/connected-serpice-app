@@ -21,6 +21,10 @@ model User {
   role          String    @default("USER") // "USER", "admin", "super_admin"
   plan          String    @default("FREE") // "FREE", "PREMIUM", "LIFETIME"
   platform      String?   @default("Web")  // "WhatsApp", "Instagram", "Google", "Direct", "Mobile Web", "Web"
+  signupCountry String?
+  signupCity    String?
+  signupLatitude Float?
+  signupLongitude Float?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
@@ -39,6 +43,7 @@ model User {
 
   @@index([email])
   @@index([referralCode])
+  @@index([signupCountry, signupCity])
 }
 
 // Storing the created memory pages (events)
@@ -138,6 +143,8 @@ model Response {
   browser        String?
   country        String?
   city           String?
+  latitude       Float?
+  longitude      Float?
   
   // New structured fields
   metadata       Json?    // JSON for viewport, duration, interaction state
@@ -157,6 +164,7 @@ model Response {
   @@index([eventId, isHuman])
   @@index([createdAt])
   @@index([trackingHash]) // Indexed, NOT unique, so one session can log multiple actions
+  @@index([country, city])
 }
 
 // Available theme configurations
