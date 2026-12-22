@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import DashboardSidebar from "./DashboardSidebar";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
+
+export const metadata: Metadata = {
+  title: "Dashboard | OurStory",
+  description: "Manage your romantic proposals, memories, and live responses.",
+};
 
 export default async function DashboardLayout({
   children,

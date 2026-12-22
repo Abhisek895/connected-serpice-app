@@ -15,10 +15,10 @@ export const metadata: Metadata = {
       "Turn your feelings into an interactive love proposal with music, photos, and magical effects.",
     siteName: "OurStory",
     type: "website",
-    url: "https://ourstory.love",
+    url: "https://www.ourstories.shop",
     images: [
       {
-        url: "https://ourstory.love/og-default.png",
+        url: "https://www.ourstories.shop/og-default.png",
         width: 1200,
         height: 630,
         alt: "OurStory — Romantic Proposal Builder",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "OurStory | Interactive Romantic Proposals & Surprises",
     description:
       "Create an interactive proposal page with her favorite song and photos.",
-    images: ["https://ourstory.love/og-default.png"],
+    images: ["https://www.ourstories.shop/og-default.png"],
   },
 };
 
