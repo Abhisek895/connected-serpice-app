@@ -330,7 +330,7 @@ export default function DashboardDemos({
                 key={demo.id}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.2 }}
-                className={`w-full bg-white rounded-none sm:rounded-2xl border-y sm:border border-t-2 ${demo.borderColor} shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow`}
+                className={`w-full bg-white rounded-xl sm:rounded-2xl border-y sm:border border-t-2 ${demo.borderColor} shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow`}
               >
                 <div>
                   {/* Image Header */}

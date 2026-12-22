@@ -488,76 +488,60 @@ export default function LivePhonePreview({ demoId, formValues, defaultData, curr
     );
   }
 
-  // ── ASCII Pixel Eyes: live interactive canvas preview ──
+  // ── ASCII Pixel Eyes: live full-width canvas preview matching demo 100% ──
   if (isAsciiPixel) {
     return (
-      <div className="w-full max-w-[280px] mx-auto flex flex-col items-center select-none gap-2">
+      <div className="w-full max-w-[290px] sm:max-w-[280px] mx-auto flex flex-col items-center select-none gap-2">
         <div className="text-center">
           <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-            📱 Live Recipient Preview
-          </p>
-          <p className="text-[9px] text-slate-400 font-medium mt-0.5">
-            {asciiMode === "color" ? "RGB Color ASCII" : "Mono White ASCII"} · Live Canvas
+            Live Recipient Preview
           </p>
         </div>
 
         <div className="w-full bg-slate-900 p-3 rounded-[38px] shadow-2xl border-4 border-slate-800 relative">
           <div className="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-20 flex items-center justify-center">
             <div className="w-2.5 h-2.5 rounded-full bg-slate-900/80 mr-3" />
-            <div className="w-1.5 h-1.5 rounded-full bg-cyan-900/80" />
+            <div className="w-1.5 h-1.5 rounded-full bg-slate-800/80" />
           </div>
 
-          <div className="relative h-[460px] w-full rounded-[28px] overflow-hidden bg-black flex flex-col items-center justify-between pt-8 pb-4 px-3">
-            <div className="w-full flex items-center justify-between px-1 z-10">
-              <span className="inline-flex items-center gap-1 text-[8px] font-mono text-cyan-300 bg-cyan-400/10 border border-cyan-400/30 px-2 py-0.5 rounded-full">
-                <Eye className="w-2.5 h-2.5" />
-                {asciiMode === "color" ? "RGB" : "MONO"}
-              </span>
-              <span className="text-[8px] font-mono text-slate-400 truncate max-w-[130px]">
-                {displayRecipient}
-              </span>
+          <div className="relative h-[460px] w-full rounded-[28px] overflow-hidden bg-black flex flex-col items-center justify-center">
+            {/* Full-width live ASCII eye canvas */}
+            <div className={`w-full h-full ${isStep2 ? "opacity-100" : "opacity-60"}`}>
+              <AsciiPixelCanvas
+                src={asciiMediaUrl}
+                mode={asciiMode}
+                compact
+                className="w-full h-full"
+              />
             </div>
 
-            {isStep2 ? (
-              <div className="flex-1 w-full my-2 rounded-xl overflow-hidden border border-cyan-400/25 bg-black">
-                <AsciiPixelCanvas
-                  src={asciiMediaUrl}
-                  mode={asciiMode}
-                  compact
-                  className="w-full h-full"
-                />
-              </div>
-            ) : (
-              <div className="flex-1 w-full flex flex-col items-center justify-center text-center px-2 space-y-2">
-                <div className="w-full h-[180px] rounded-xl overflow-hidden border border-cyan-400/25 bg-black mb-1">
-                  <AsciiPixelCanvas
-                    src={asciiMediaUrl}
-                    mode={asciiMode}
-                    compact
-                    className="w-full h-full"
-                  />
-                </div>
+            {!isStep2 && (
+              <div
+                className="absolute inset-0 flex flex-col items-center justify-center text-center px-4"
+                style={{
+                  background:
+                    "radial-gradient(circle at 50% 48%, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.72) 60%, rgba(0,0,0,0.94) 100%)",
+                }}
+              >
+                <span className="inline-flex items-center gap-1 text-[8px] font-mono uppercase tracking-[0.14em] text-cyan-200 bg-black/55 border border-cyan-300/35 px-2.5 py-0.5 rounded-full mb-2.5">
+                  <Eye className="w-2.5 h-2.5" />
+                  For {displayRecipient}
+                </span>
                 <h4
-                  className="text-sm font-bold leading-snug bg-gradient-to-r from-cyan-300 via-slate-100 to-indigo-400 bg-clip-text text-transparent"
+                  className="text-lg font-bold leading-snug text-white mb-2"
                   style={{ fontFamily: '"Playfair Display", Georgia, serif' }}
                 >
                   {displayTitle}
                 </h4>
-                <p className="text-[9px] text-slate-300/90 line-clamp-3 leading-relaxed font-mono">
+                <p className="text-[9px] text-slate-200/80 line-clamp-3 leading-relaxed mb-4 max-w-[200px]">
                   {displayMessage}
                 </p>
+                <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[10px] font-bold bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-300 text-slate-950">
+                  <Heart className="w-2.5 h-2.5 fill-slate-950 text-slate-950" />
+                  Open Canvas
+                </span>
               </div>
             )}
-
-            <div className="w-full flex items-center justify-center gap-2 z-10">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[9px] font-bold bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-mono">
-                <Heart className="w-2.5 h-2.5 fill-slate-950" />
-                {acceptBtn}
-              </span>
-              <span className="px-2.5 py-1 rounded-full text-[9px] font-semibold bg-slate-900 border border-slate-700 text-slate-300 font-mono">
-                {rejectBtn}
-              </span>
-            </div>
           </div>
         </div>
       </div>

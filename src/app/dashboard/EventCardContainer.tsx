@@ -72,7 +72,7 @@ export default function EventCardContainer({ events, isPremiumUser }: { events: 
             <div
               key={event.id}
               data-tour="event-card-root"
-              className="w-full bg-white rounded-none sm:rounded-3xl border-y sm:border border-slate-300/80 shadow-sm p-4 sm:p-6 hover:shadow-md transition flex flex-col justify-between group"
+              className="w-full bg-white rounded-xl sm:rounded-3xl border-y sm:border border-slate-300/80 shadow-sm p-4 sm:p-6 hover:shadow-md transition flex flex-col justify-between group"
             >
               <div>
                 <div className="flex justify-between items-start mb-4">

@@ -414,6 +414,15 @@ export default function CustomizeModal({ demoId, editEventId, editSlug, isPremiu
   const [activeEventSlug, setActiveEventSlug] = useState<string | null>(editSlug || null);
   const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
   const [showCheckoutModal, setShowCheckoutModal] = useState(false);
+
+  // Lock background page scroll while CustomizeModal is open
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
   const [isEventPaid, setIsEventPaid] = useState(false);
   const [needsPayment, setNeedsPayment] = useState(false);
   const [checkingPayment, setCheckingPayment] = useState(true);
@@ -840,12 +849,12 @@ export default function CustomizeModal({ demoId, editEventId, editSlug, isPremiu
 
   // ── Main modal ──
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6 bg-slate-950/80 backdrop-blur-md w-screen h-[100dvh] overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6 bg-slate-950/80 backdrop-blur-md h-[100dvh] overflow-hidden overscroll-none">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
-        className="bg-white w-full max-w-5xl max-h-[95dvh] sm:max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-3xl shadow-2xl border border-rose-100 relative"
+        className="bg-white w-full h-[100dvh] sm:h-auto max-w-5xl max-h-[100dvh] sm:max-h-[92dvh] flex flex-col rounded-none sm:rounded-3xl shadow-2xl border-0 sm:border border-slate-200 relative overflow-hidden"
       >
         {/* Header */}
         <div className="shrink-0 bg-white rounded-t-3xl border-b border-slate-100 px-4 sm:px-6 pt-4 pb-4 flex items-center justify-between">
