@@ -9,6 +9,7 @@ import OurStoryWatermark from "./OurStoryWatermark";
 import type { ProposalClientProps } from "./RomanticLoveTemplate";
 
 const DEFAULT_VIDEO = "/demos/ascii-pixel/eye.mp4";
+const DEFAULT_AUDIO = "/demos/ascii-pixel/eye.mp3";
 const DEFAULT_TITLE = "Your Eyes Tell a Story";
 const DEFAULT_MESSAGE =
   "Every pixel tells a story, one character at a time — and somehow every frame still reminds me of your eyes.\n\nThank you for bringing colour into my black-and-white moments.";
@@ -32,21 +33,12 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
   const validModes: AsciiMode[] = ["color", "rose", "gold", "cyan", "emerald", "mono"];
   const rawMode = String(customData?.asciiMode || "color").toLowerCase() as AsciiMode;
   const initialMode: AsciiMode = validModes.includes(rawMode) ? rawMode : "color";
-  const initialCols = Number(customData?.asciiCols) || (initialMode === "color" ? 160 : 180);
-
-  const COLOR_SWATCHES: Array<{ id: AsciiMode; label: string; dot: string }> = [
-    { id: "color", label: "RGB", dot: "bg-gradient-to-tr from-amber-300 via-rose-400 to-cyan-300" },
-    { id: "rose", label: "Rose", dot: "bg-[#ff5c8a]" },
-    { id: "gold", label: "Gold", dot: "bg-[#fbbf24]" },
-    { id: "cyan", label: "Cyan", dot: "bg-[#00e5ff]" },
-    { id: "emerald", label: "Mint", dot: "bg-[#34d399]" },
-    { id: "mono", label: "White", dot: "bg-white" },
-  ];
+  const initialCols = Number(customData?.asciiCols) || 220;
 
   const [stage, setStage] = useState<"cover" | "ascii">("cover");
   const [showLetter, setShowLetter] = useState(false);
-  const [mode, setMode] = useState<AsciiMode>(initialMode);
-  const [cols, setCols] = useState<number>(Math.max(80, Math.min(220, initialCols)));
+  const [mode] = useState<AsciiMode>(initialMode);
+  const [cols] = useState<number>(Math.max(80, Math.min(220, initialCols)));
   const [typedText, setTypedText] = useState("");
   const [accepted, setAccepted] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -59,7 +51,7 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
   }, [_photo, photoUrl, media]);
 
   const resolvedAudio = useMemo(() => {
-    return _audio || audioUrl || media.find((m) => m.type === "AUDIO")?.url || null;
+    return _audio || audioUrl || media.find((m) => m.type === "AUDIO")?.url || DEFAULT_AUDIO;
   }, [_audio, audioUrl, media]);
 
   const displayTitle = title || DEFAULT_TITLE;
@@ -228,7 +220,7 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="fixed inset-0 z-20 flex flex-col items-center justify-center bg-black px-2 pt-2 pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] gap-2"
+            className="fixed inset-0 z-20 flex flex-col items-center justify-center bg-black px-2 pt-2 pb-[max(3.5rem,env(safe-area-inset-bottom))] gap-2"
           >
             <div className="w-full max-w-6xl flex items-center justify-end gap-2 px-2">
               {resolvedAudio && (
@@ -251,45 +243,6 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
                 playing={!showLetter}
                 className="w-full h-full"
               />
-            </div>
-
-            {/* Minimal Floating Color & Message Bar */}
-            <div className="fixed bottom-[max(3.75rem,calc(env(safe-area-inset-bottom)+3rem))] left-1/2 -translate-x-1/2 flex flex-wrap items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-zinc-950/90 backdrop-blur-md border border-white/15 z-30 max-w-[calc(100vw-16px)]">
-              {COLOR_SWATCHES.map((sw) => (
-                <button
-                  key={sw.id}
-                  type="button"
-                  title={sw.label}
-                  aria-label={`Color theme ${sw.label}`}
-                  onClick={() => setMode(sw.id)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium transition cursor-pointer ${
-                    mode === sw.id
-                      ? "bg-white text-black"
-                      : "text-zinc-300 hover:bg-white/10"
-                  }`}
-                >
-                  <span className={`w-2.5 h-2.5 rounded-full ${sw.dot}`} />
-                  <span className="hidden sm:inline">{sw.label}</span>
-                </button>
-              ))}
-              <label className="hidden md:inline-flex items-center gap-1.5 text-[10px] text-zinc-400 px-2 border-l border-white/10 ml-1">
-                <span>Pixels</span>
-                <input
-                  type="range"
-                  min={80}
-                  max={220}
-                  value={cols}
-                  onChange={(e) => setCols(Number(e.target.value))}
-                  className="w-20 accent-white cursor-pointer"
-                />
-              </label>
-              <button
-                type="button"
-                onClick={() => setShowLetter(true)}
-                className="ml-1 px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-white/15 border border-white/25 text-white hover:bg-white/25 transition cursor-pointer"
-              >
-                Read Letter
-              </button>
             </div>
           </motion.section>
         )}

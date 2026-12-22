@@ -104,7 +104,9 @@ const CLASS_DEFAULTS: Record<string, any> = {
     recipientName: "Someone Special",
     loveMessage: "Every pixel tells a story, one character at a time — and somehow every frame still reminds me of your eyes.\n\nThank you for bringing colour into my black-and-white moments.",
     asciiMode: "color",
-    asciiCols: "110",
+    asciiCols: "220",
+    hasDefaultMusic: true,
+    audioUrl: "/demos/ascii-pixel/eye.mp3",
   },
 };
 

@@ -62,7 +62,7 @@ export default function AsciiPixelCanvas({
   const redrawRef = useRef<(() => void) | null>(null);
   const [hasError, setHasError] = useState(false);
 
-  const effectiveCols = cols ?? (compact ? 72 : mode === "color" ? 160 : 180);
+  const effectiveCols = cols ?? (compact ? 72 : 220);
   const effectiveSrc = src && src.trim() ? src.trim() : DEFAULT_VIDEO_SRC;
 
   // Keep live render settings in refs to avoid reloading video on UI changes

@@ -145,22 +145,7 @@
     }
     #ascii-canvas { display: block; max-width: 100%; max-height: 100%; }
     .controls-bar {
-      position: fixed;
-      bottom: 62px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(9, 13, 24, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      z-index: 30;
-      max-width: calc(100vw - 24px);
+      display: none !important;
     }
     .ctrl-btn {
       padding: 7px 14px;
@@ -303,10 +288,6 @@
 
   <!-- Stage 2: Live ASCII Canvas -->
   <section id="stage-ascii" class="stage hidden">
-    <div class="player-header">
-      <span class="mode-pill" id="mode-indicator">RGB Color ASCII · 110 cols</span>
-      <span style="color:#64748b;font-size:11px;">Live Canvas Engine</span>
-    </div>
     <div class="canvas-shell" id="canvas-shell">
       <canvas id="ascii-canvas"></canvas>
     </div>
@@ -340,7 +321,7 @@
       const ASCII_CHARS = " .,:;-=+*#%@";
       const DEFAULT_MESSAGE = "Every pixel tells a story, one character at a time — and somehow every frame still reminds me of your eyes.\n\nThank you for bringing colour into my black-and-white moments.";
       let mode = "color";
-      let targetCols = 160;
+      let targetCols = 220;
       let playing = false;
       let rafId = null;
 
@@ -379,8 +360,14 @@
       video.playsInline = true;
       video.preload = "auto";
 
+      const bgAudio = new Audio("./eye.mp3");
+      bgAudio.loop = true;
+      bgAudio.preload = "auto";
+
       function updateIndicator() {
-        modeIndicator.textContent = (mode === "color" ? "RGB Color ASCII" : "Mono White ASCII") + " · " + targetCols + " cols";
+        if (modeIndicator) {
+          modeIndicator.textContent = (mode === "color" ? "RGB Color ASCII" : "Mono White ASCII") + " · " + targetCols + " cols";
+        }
       }
 
       const isDefaultEye = true;
@@ -474,6 +461,7 @@
         stageAscii.classList.remove("hidden");
         playing = true;
         video.play().catch(function () {});
+        bgAudio.play().catch(function () {});
         updateIndicator();
         if (rafId === null) rafId = requestAnimationFrame(renderFrame);
       });
