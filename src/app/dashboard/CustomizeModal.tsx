@@ -174,15 +174,20 @@ function FieldInput({
     const hasValue = Boolean(value && typeof value === "string" && value.trim() && value !== "undefined");
     const isDone = fileStatus === "done" || hasValue;
 
+    const allowsVideo = Boolean(field.accept?.includes("video"));
     const statusText =
       fileStatus === "uploading"
         ? "Uploading…"
         : isDone
           ? isImage
-            ? "✓ Photo Uploaded"
+            ? allowsVideo
+              ? "✓ Media Uploaded"
+              : "✓ Photo Uploaded"
             : "✓ Audio Attached"
           : isImage
-            ? "Choose Photo"
+            ? allowsVideo
+              ? "Choose Photo / Video"
+              : "Choose Photo"
             : "Choose Audio";
 
     const statusColor =

@@ -856,14 +856,6 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
             hint: "Upload a photo or a short video (max 2MB). Leave empty to use the signature looping eye ASCII animation.",
           },
           {
-            key: "asciiMode",
-            label: "ASCII Color Theme",
-            type: "text",
-            placeholder: "color",
-            hint: "Choose: color (original RGB), rose, gold, cyan, emerald, or mono (white).",
-            presetSuggestions: ["color", "rose", "gold", "cyan", "emerald", "mono"],
-          },
-          {
             key: "_audio",
             label: "Background Music (optional)",
             type: "file-audio",
