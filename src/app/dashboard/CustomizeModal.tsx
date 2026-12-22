@@ -960,9 +960,6 @@ export default function CustomizeModal({ demoId, editEventId, editSlug, isPremiu
                 <p className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                   <Smartphone className="w-4 h-4 text-rose-500" /> Live Recipient View
                 </p>
-                <span className="text-[10px] font-bold text-rose-500 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-100">
-                  Updates Live ✨
-                </span>
               </div>
               <LivePhonePreview
                 demoId={demoId}
