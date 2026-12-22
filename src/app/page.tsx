@@ -85,47 +85,48 @@ export default async function Home({
   return (
     <div className="min-h-[100dvh] bg-[#faf8f6] flex flex-col font-sans text-slate-800 antialiased overflow-x-hidden">
       {/* Header */}
-      <header className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex items-center justify-between gap-4">
+      <header className="w-full max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-6 flex items-center justify-between gap-2 sm:gap-4">
         <Link href="/" className="flex items-center gap-2 group">
-          <span className="text-2xl sm:text-3xl font-bold text-rose-500 font-pacifico tracking-wider group-hover:scale-105 transition-transform flex items-center gap-1.5">
-            OurStory <Heart className="w-5 h-5 fill-rose-500 text-rose-500 inline-block" />
+          <span className="text-xl sm:text-3xl font-bold text-rose-500 font-pacifico tracking-wider group-hover:scale-105 transition-transform flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
+            OurStory <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-rose-500 text-rose-500 inline-block" />
           </span>
         </Link>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
           <Link
             href="/login"
-            className="px-4 py-2 rounded-full font-bold text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition"
+            className="px-2 sm:px-4 py-2 rounded-full font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition whitespace-nowrap"
           >
             Login
           </Link>
           <Link
             href="/dashboard"
-            className="px-5 py-2 rounded-full font-bold text-sm bg-rose-500 text-white shadow-md shadow-rose-200 hover:bg-rose-600 transition flex items-center gap-1.5"
+            className="px-3 sm:px-5 py-2 rounded-full font-bold text-xs sm:text-sm bg-rose-500 text-white shadow-md shadow-rose-200 hover:bg-rose-600 transition flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"
           >
-            <span>Propose Now</span>
-            <ArrowRight className="w-4 h-4" />
+            <span className="sm:hidden">Propose</span>
+            <span className="hidden sm:inline">Propose Now</span>
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </Link>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-10 sm:pt-16 pb-16 max-w-5xl mx-auto w-full">
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.16] max-w-3xl mb-5">
+      <main className="flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-6 sm:pt-16 pb-10 sm:pb-16 max-w-5xl mx-auto w-full">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 tracking-normal sm:tracking-tight leading-[1.1] sm:leading-[1.16] max-w-3xl mb-4 sm:mb-5">
           Give her a{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600">
             proposal she will never forget.
           </span>
         </h1>
 
-        <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed mb-8">
+        <p className="text-[15px] sm:text-lg text-slate-600 max-w-xl leading-relaxed mb-6 sm:mb-8">
           Turn your feelings into a private, interactive page with music, photos, and a custom message — ready to share on WhatsApp in 2 minutes.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+        <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
           <Link
             href="/dashboard/builder"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-full font-bold bg-rose-500 text-white shadow-lg shadow-rose-500/25 hover:bg-rose-600 transition flex items-center justify-center gap-2 text-base"
+            className="w-full sm:w-auto px-8 py-3 sm:py-3.5 rounded-full font-bold bg-rose-500 text-white shadow-lg shadow-rose-500/25 hover:bg-rose-600 transition flex items-center justify-center gap-2 text-sm sm:text-base"
           >
             <Heart className="w-5 h-5 fill-white" />
             <span>Create Her Proposal</span>
@@ -133,23 +134,23 @@ export default async function Home({
           </Link>
           <Link
             href="/dashboard"
-            className="w-full sm:w-auto px-6 py-3.5 rounded-full font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition text-base text-center"
+            className="w-full sm:w-auto px-6 py-3 sm:py-3.5 rounded-full font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition text-sm sm:text-base text-center"
           >
             Explore Demos
           </Link>
         </div>
 
         {/* Templates Strip */}
-        <section className="w-full mt-14 sm:mt-20 rounded-3xl bg-white border border-slate-200/80 px-5 sm:px-8 py-6 sm:py-8 shadow-sm">
-          <p className="text-xs font-bold text-rose-500 uppercase tracking-widest mb-5 text-center">
+        <section className="w-full mt-10 sm:mt-20 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 px-3 sm:px-8 py-5 sm:py-8 shadow-sm">
+          <p className="text-xs font-bold text-rose-500 uppercase tracking-[0.12em] sm:tracking-widest mb-4 sm:mb-5 text-center">
             Ready-To-Use Templates
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
             {themes.map((t) => (
               <Link
                 key={t.label}
                 href="/dashboard"
-                className={`flex items-center gap-2 px-3 py-2.5 rounded-2xl border text-xs sm:text-sm font-semibold hover:scale-[1.02] transition ${t.color}`}
+                className={`flex items-center gap-2 px-2.5 sm:px-3 py-2.5 rounded-xl sm:rounded-2xl border text-xs sm:text-sm font-semibold hover:scale-[1.02] transition ${t.color}`}
               >
                 <span className="text-base">{t.emoji}</span>
                 <span className="leading-tight text-left">{t.label}</span>
