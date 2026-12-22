@@ -115,7 +115,7 @@ export default function NotificationsClient({ events }: { events: EventItem[] })
         <div className="flex items-center gap-3">
           <Link 
             href="/dashboard"
-            className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors shadow-xs"
+            className="hidden sm:inline-flex p-2.5 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors shadow-xs"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -165,7 +165,7 @@ export default function NotificationsClient({ events }: { events: EventItem[] })
       </div>
 
       {/* Notifications List */}
-      <div className="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
+      <div className="bg-white border-y sm:border border-slate-300/80 -mx-3.5 w-[calc(100%+1.75rem)] sm:mx-0 sm:w-full rounded-xl sm:rounded-3xl shadow-sm overflow-hidden">
         {filteredNotifications.length === 0 ? (
           <div className="p-12 text-center flex flex-col items-center">
             <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-4 border border-slate-100">
@@ -177,7 +177,7 @@ export default function NotificationsClient({ events }: { events: EventItem[] })
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-slate-200">
             <AnimatePresence>
               {filteredNotifications.map((notif) => {
                 const Icon = notif.icon;
@@ -188,8 +188,8 @@ export default function NotificationsClient({ events }: { events: EventItem[] })
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, height: 0, overflow: "hidden" }}
-                    className={`p-4 sm:p-6 flex items-start gap-3 sm:gap-5 group relative transition-colors ${
-                      notif.read ? 'bg-white' : 'bg-gradient-to-r from-rose-50/70 via-pink-50/40 to-purple-50/30'
+                    className={`w-full p-4 sm:p-6 flex items-start gap-3 sm:gap-5 group relative transition-colors ${
+                      notif.read ? 'bg-white hover:bg-slate-50/70' : 'bg-rose-50/70 hover:bg-rose-50'
                     }`}
                   >
                     {!notif.read && (
