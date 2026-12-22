@@ -878,15 +878,61 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
     id: "love-letter-portrait",
     title: "Love Letter Portrait",
     hasInstantUse: true,
-    defaultData: { demoId: "love-letter-portrait", title: "Love Letter Portrait", recipientName: "Someone Special" },
-    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "For My Love" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+    defaultData: {
+      demoId: "love-letter-portrait",
+      title: "Love Letter Portrait",
+      recipientName: "Someone Special",
+      loveMessage: "Every word here says how much I love you.",
+    },
+    steps: [
+      {
+        title: "Cover & Message",
+        description: "Personalize the title, recipient name, and message.",
+        fields: [
+          { key: "title", label: "Title", type: "text", placeholder: "For My Love", required: true },
+          { key: "recipientName", label: "Recipient Name", type: "text", placeholder: "Someone Special", required: true },
+          { key: "loveMessage", label: "Love Message (optional)", type: "textarea", placeholder: "Write a short heartfelt note..." },
+        ],
+      },
+      {
+        title: "Photo & Music",
+        description: "Upload the portrait photo and optional background music.",
+        fields: [
+          { key: "_photo", label: "Portrait Photo", type: "file-image", accept: "image/*", required: true, hint: "A close-up photo on a plain background works best." },
+          { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*", hint: "Max 2MB." },
+        ],
+      },
+    ],
   },
   {
     id: "sorry-portrait",
     title: "Sorry Portrait",
     hasInstantUse: true,
-    defaultData: { demoId: "sorry-portrait", title: "Please Forgive Me", recipientName: "Someone Special" },
-    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "I'm Sorry" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+    defaultData: {
+      demoId: "sorry-portrait",
+      title: "Please Forgive Me",
+      recipientName: "Someone Special",
+      loveMessage: "I'm truly sorry. Please forgive me.",
+    },
+    steps: [
+      {
+        title: "Cover & Message",
+        description: "Personalize the title, recipient name, and apology note.",
+        fields: [
+          { key: "title", label: "Title", type: "text", placeholder: "I'm Sorry", required: true },
+          { key: "recipientName", label: "Recipient Name", type: "text", placeholder: "Someone Special", required: true },
+          { key: "loveMessage", label: "Apology Message (optional)", type: "textarea", placeholder: "Write a short heartfelt apology..." },
+        ],
+      },
+      {
+        title: "Photo & Music",
+        description: "Upload the portrait photo and optional background music.",
+        fields: [
+          { key: "_photo", label: "Portrait Photo", type: "file-image", accept: "image/*", required: true, hint: "A close-up photo on a plain background works best." },
+          { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*", hint: "Max 2MB." },
+        ],
+      },
+    ],
   },
   {
     id: "i-miss-you-universe",
