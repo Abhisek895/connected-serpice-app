@@ -803,8 +803,8 @@ export default function CustomizeModal({ demoId, editEventId, editSlug, isPremiu
   // ── Published state with Animated Auto-Click Simulation ──
   if (publishedUrl) {
     return (
-      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6 bg-slate-950/80 backdrop-blur-md overflow-y-auto h-[100dvh]">
-        <div className="bg-white rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 max-w-2xl w-full max-h-[94dvh] sm:max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 relative pb-safe">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-0 bg-slate-950/90 backdrop-blur-md overflow-hidden overscroll-none h-[100dvh]">
+        <div className="bg-white rounded-none p-4 sm:p-6 w-full h-[100dvh] max-w-none max-h-[100dvh] overflow-y-auto shadow-2xl relative pb-safe">
           <button
             onClick={onClose}
             className="absolute top-3 right-3 text-slate-400 hover:text-slate-600 p-2 rounded-full hover:bg-slate-100 transition z-30"
