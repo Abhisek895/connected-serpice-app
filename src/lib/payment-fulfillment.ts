@@ -38,6 +38,12 @@ const GUEST_SLUG_PREFIX_MAP: Record<string, string> = {
   "love-letter-portrait": "loveletter",
   "sorry-portrait": "sorryart",
   "i-miss-you-universe": "universe",
+  "gypsophila-golden": "gypsophila",
+  "code-sakura": "sakura",
+  "one-tree-four-seasons": "seasons",
+  "particle-rose-bouquet": "roses",
+  "love-words-flower": "loveflower",
+  "love-heart-td": "heart3d",
 };
 
 const CLASS_DEFAULTS: Record<string, any> = {

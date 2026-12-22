@@ -895,6 +895,48 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
     defaultData: { demoId: "i-miss-you-universe", title: "I Miss You Universe", recipientName: "Someone Special" },
     steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "I Miss You" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
   },
+  {
+    id: "gypsophila-golden",
+    title: "Golden Gypsophila",
+    hasInstantUse: true,
+    defaultData: { demoId: "gypsophila-golden", title: "Golden Gypsophila", recipientName: "Someone Special" },
+    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "Golden Gypsophila" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+  },
+  {
+    id: "code-sakura",
+    title: "Code Sakura",
+    hasInstantUse: true,
+    defaultData: { demoId: "code-sakura", title: "Code Sakura", recipientName: "Someone Special" },
+    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "Code Sakura" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+  },
+  {
+    id: "one-tree-four-seasons",
+    title: "One Tree, Four Seasons",
+    hasInstantUse: true,
+    defaultData: { demoId: "one-tree-four-seasons", title: "One Tree, Four Seasons", recipientName: "Someone Special" },
+    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "One Tree, Four Seasons" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+  },
+  {
+    id: "particle-rose-bouquet",
+    title: "Particle Rose Bouquet",
+    hasInstantUse: true,
+    defaultData: { demoId: "particle-rose-bouquet", title: "Particle Rose Bouquet", recipientName: "Someone Special" },
+    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "36 Roses For You" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+  },
+  {
+    id: "love-words-flower",
+    title: "Language of Love Flower",
+    hasInstantUse: true,
+    defaultData: { demoId: "love-words-flower", title: "Language of Love Flower", recipientName: "Someone Special" },
+    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "I Love You" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+  },
+  {
+    id: "love-heart-td",
+    title: "3D Particle Heart",
+    hasInstantUse: true,
+    defaultData: { demoId: "love-heart-td", title: "3D Particle Heart", recipientName: "Someone Special" },
+    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "My Heart For You" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+  },
 ];
 
 /** Find a template class definition by demoId */

@@ -76,6 +76,36 @@ const TEMPLATE_META: Record<string, { emoji: string; ogTitle: (name?: string) =>
     ogTitle: (name) => `${name ? name + " made" : "Someone made"} a Universe of Words for you`,
     ogDesc: "Every orbit is 'I miss you' — tap to explore your 3D universe.",
   },
+  "gypsophila-golden": {
+    emoji: "🌼",
+    ogTitle: (name) => `${name ? name + " sent" : "Someone sent"} you Golden Gypsophila`,
+    ogDesc: "Blooming baby's breath in warm golden light — tap to open.",
+  },
+  "code-sakura": {
+    emoji: "🌸",
+    ogTitle: (name) => `${name ? name + " grew" : "Someone grew"} a Sakura Tree for you`,
+    ogDesc: "A 3D cherry-blossom tree growing out of glowing lines — tap to open.",
+  },
+  "one-tree-four-seasons": {
+    emoji: "🍂",
+    ogTitle: (name) => `${name ? name + " shared" : "Someone shared"} One Tree, Four Seasons with you`,
+    ogDesc: "Watch a 3D tree move gracefully through every season — tap to open.",
+  },
+  "particle-rose-bouquet": {
+    emoji: "🌹",
+    ogTitle: (name) => `${name ? name + " sent" : "Someone sent"} you a Bouquet of 36 Roses`,
+    ogDesc: "Glowing particle roses blooming just for you — tap to open.",
+  },
+  "love-words-flower": {
+    emoji: "🌺",
+    ogTitle: (name) => `${name ? name + " sent" : "Someone sent"} you a Flower of Love in 117 Languages`,
+    ogDesc: "Every petal is written with 'I love you' — tap to open.",
+  },
+  "love-heart-td": {
+    emoji: "❤️",
+    ogTitle: (name) => `${name ? name + " built" : "Someone built"} a 3D Particle Heart for you`,
+    ogDesc: "460,000 particles forming a heart in 117 languages — tap to open.",
+  },
 };
 
 import { headers } from "next/headers";

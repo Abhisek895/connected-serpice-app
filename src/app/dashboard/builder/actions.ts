@@ -272,6 +272,12 @@ export async function createInstantEventFromTemplate(themeName: string, title?: 
     "love-letter-portrait": { title: "Love Letter Portrait", recipientName: "Someone Special" },
     "sorry-portrait": { title: "Please Forgive Me", recipientName: "Someone Special" },
     "i-miss-you-universe": { title: "I Miss You Universe", recipientName: "Someone Special" },
+    "gypsophila-golden": { title: "Golden Gypsophila", recipientName: "Someone Special" },
+    "code-sakura": { title: "Code Sakura", recipientName: "Someone Special" },
+    "one-tree-four-seasons": { title: "One Tree, Four Seasons", recipientName: "Someone Special" },
+    "particle-rose-bouquet": { title: "Particle Rose Bouquet", recipientName: "Someone Special" },
+    "love-words-flower": { title: "Language of Love Flower", recipientName: "Someone Special" },
+    "love-heart-td": { title: "3D Particle Heart", recipientName: "Someone Special" },
   };
 
   const classDefaults = CLASS_DEFAULTS[demoId || ""] || {

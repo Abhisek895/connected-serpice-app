@@ -80,6 +80,12 @@ async function main() {
       durationDays: 7,
       isActive: true,
     },
+    { name: "gypsophila-golden", isPremium: true, price: 2100, durationDays: 7, isActive: true },
+    { name: "code-sakura", isPremium: true, price: 2100, durationDays: 7, isActive: true },
+    { name: "one-tree-four-seasons", isPremium: true, price: 2100, durationDays: 7, isActive: true },
+    { name: "particle-rose-bouquet", isPremium: true, price: 2100, durationDays: 7, isActive: true },
+    { name: "love-words-flower", isPremium: true, price: 2100, durationDays: 7, isActive: true },
+    { name: "love-heart-td", isPremium: true, price: 2100, durationDays: 7, isActive: true },
   ];
 
   const coupons = [

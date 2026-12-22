@@ -66,7 +66,13 @@ export default function ProposalClient(props: ProposalClientProps) {
     demoId === "christmas-tree-sentences" ||
     demoId === "love-letter-portrait" ||
     demoId === "sorry-portrait" ||
-    demoId === "i-miss-you-universe"
+    demoId === "i-miss-you-universe" ||
+    demoId === "gypsophila-golden" ||
+    demoId === "code-sakura" ||
+    demoId === "one-tree-four-seasons" ||
+    demoId === "particle-rose-bouquet" ||
+    demoId === "love-words-flower" ||
+    demoId === "love-heart-td"
   ) {
     content = <CreativeReelTemplate {...props} />;
   } else if (demoId === "surprise") {
