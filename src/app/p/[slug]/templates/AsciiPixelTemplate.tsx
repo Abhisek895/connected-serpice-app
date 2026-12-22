@@ -220,9 +220,9 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="fixed inset-0 z-20 flex flex-col items-center justify-center bg-black px-2 pt-2 pb-[max(3.5rem,env(safe-area-inset-bottom))] gap-2"
+            className="fixed inset-0 z-20 flex flex-col items-center justify-center bg-black p-0"
           >
-            <div className="w-full max-w-6xl flex items-center justify-end gap-2 px-2">
+            <div className="absolute top-3 right-3 z-30 flex items-center gap-2">
               {resolvedAudio && (
                 <button
                   type="button"
@@ -235,7 +235,7 @@ export default function AsciiPixelTemplate(props: ProposalClientProps) {
               )}
             </div>
 
-            <div className="flex-1 w-full max-w-6xl min-h-0 flex items-center justify-center bg-black overflow-hidden">
+            <div className="flex-1 w-full h-full min-h-0 flex items-center justify-center bg-black overflow-hidden">
               <AsciiPixelCanvas
                 src={mediaUrl}
                 mode={mode}
