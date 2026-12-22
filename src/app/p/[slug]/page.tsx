@@ -56,6 +56,26 @@ const TEMPLATE_META: Record<string, { emoji: string; ogTitle: (name?: string) =>
     ogTitle: (name) => `${name ? name + " made" : "Someone made"} an ASCII Pixel story for you`,
     ogDesc: "Every pixel turns into colourful characters — tap to reveal your personal ASCII experience.",
   },
+  "christmas-tree-sentences": {
+    emoji: "🎄",
+    ogTitle: (name) => `${name ? name + " sent" : "Someone sent"} you a Christmas Tree of Sentences`,
+    ogDesc: "A glowing 3D Christmas tree written in 26 languages — tap to open.",
+  },
+  "love-letter-portrait": {
+    emoji: "💌",
+    ogTitle: (name) => `${name ? name + " made" : "Someone made"} a Love Letter Portrait for you`,
+    ogDesc: "Written entirely in 'I love you' across 12 languages — tap to reveal.",
+  },
+  "sorry-portrait": {
+    emoji: "🥺",
+    ogTitle: (name) => `${name ? name + " sent" : "Someone sent"} you a Sorry Portrait`,
+    ogDesc: "A heartfelt apology portrait written in multiple languages — tap to open.",
+  },
+  "i-miss-you-universe": {
+    emoji: "🌌",
+    ogTitle: (name) => `${name ? name + " made" : "Someone made"} a Universe of Words for you`,
+    ogDesc: "Every orbit is 'I miss you' — tap to explore your 3D universe.",
+  },
 };
 
 import { headers } from "next/headers";

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorry portrait · @arpita_techai</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #060305; color: #ffe6ea; font-family: system-ui, sans-serif; overflow: hidden; }
+  #stage { display: block; margin: 0 auto; cursor: crosshair; }
+  #ui { position: fixed; left: 12px; top: 12px; display: flex; gap: 8px; align-items: center; z-index: 2; }
+  button, label.btn { background: #2a0d14; color: #ffd0d8; border: 1px solid #7a2433; border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+  #hint { position: fixed; left: 0; right: 0; top: 45%; text-align: center; opacity: .7; pointer-events: none; }
+  #forgive { position: fixed; left: 0; right: 0; bottom: 8%; text-align: center; font: italic 600 54px Georgia, serif; color: #ff2d55;
+             text-shadow: 0 0 18px rgba(255, 30, 70, .9), 0 0 44px rgba(255, 0, 60, .6); opacity: 0; pointer-events: none; }
+  #forgive.on { opacity: 1; animation: beat 0.95s infinite; }
+  @keyframes beat { 0% { transform: scale(1); } 8% { transform: scale(1.09); } 16% { transform: scale(1); } 24% { transform: scale(1.06); } 34%, 100% { transform: scale(1); } }
+  #credit { position: fixed; right: 12px; bottom: 10px; font-size: 12px; opacity: .55; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <label class="btn">📷 Choose a photo<input id="file" type="file" accept="image/*" hidden></label>
+  <button id="save">Save PNG</button>
+</div>
+<div id="hint">Choose a photo (your face, close up, on a plain background works best)</div>
+<canvas id="stage"></canvas>
+<div id="forgive">please forgive me</div>
+<div id="credit">made by @arpita_techai</div>
+<script>
+// A portrait written only with "sorry", in Indian and foreign languages.
+// Each word takes the brightness of the photo under it (black & white).
+// Move the mouse: the words under it turn red-rose, take the photo's colour and float.
+// by @arpita_techai
+
+const WORDS = ["I'm sorry", 'मुझे माफ़ कर दो', 'আমাকে ক্ষমা করো', 'என்னை மன்னித்துவிடு', 'ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦੇ', 'Sorry yaar',
+               'मला माफ कर', 'મને માફ કર', 'నన్ను క్షమించు', 'ನನ್ನನ್ನು ಕ್ಷಮಿಸು', 'എന്നോട് ക്ഷമിക്കൂ', 'ମୋତେ କ୍ଷମା କର', 'مجھے معاف کر دو',
+               'Lo siento', 'Je suis désolé', 'Es tut mir leid', 'Desculpa', 'Het spijt me', 'Özür dilerim', 'Przepraszam',
+               'ごめんね', '미안해', '对不起', 'Xin lỗi', 'Maafkan aku', 'ขอโทษนะ', 'أنا آسف', 'Συγγνώμη', 'Прости меня', 'Mi dispiace'];
+const FONT_PX = 9;          // text size: smaller = more detail (and slower)
+const LINE = 11;            // distance between rows
+const HOVER = 70;           // radius of the colour brush, in pixels
+
+const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
+const src = document.createElement('canvas'), sx = src.getContext('2d', { willReadFrequently: true });
+let words = [], pixels = null, W = 0, H = 0, mouse = { x: -999, y: -999 };
+
+function layout(img) {
+  H = Math.min(window.innerHeight, 900); W = Math.round(H * img.width / img.height);
+  cv.width = W; cv.height = H; src.width = W; src.height = H;
+  sx.drawImage(img, 0, 0, W, H); pixels = sx.getImageData(0, 0, W, H).data;
+  ctx.font = `600 ${FONT_PX}px serif`; ctx.textBaseline = 'middle';
+  words = [];
+  for (let y = LINE / 2; y < H; y += LINE) {
+    let x = -Math.random() * 40;
+    while (x < W) {
+      const text = WORDS[Math.floor(Math.random() * WORDS.length)];
+      const w = ctx.measureText(text).width;
+      const cx = Math.min(W - 1, Math.max(0, Math.round(x + w / 2))), cy = Math.round(y);
+      const i = (cy * W + cx) * 4;
+      const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+      words.push({ text, x, y, w, r, g, b, lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255, seed: Math.random() * 10 });
+      x += w + 4;
+    }
+  }
+  document.getElementById('hint').style.display = 'none';
+  setTimeout(() => document.getElementById('forgive').classList.add('on'), 2500);
+}
+
+function draw(t) {
+  ctx.fillStyle = '#060305'; ctx.fillRect(0, 0, W, H);
+  ctx.font = `600 ${FONT_PX}px serif`;
+  for (const wd of words) {
+    const dx = wd.x + wd.w / 2 - mouse.x, dy = wd.y - mouse.y;
+    const near = Math.exp(-(dx * dx + dy * dy) / (HOVER * HOVER));
+    const grey = Math.round(255 * Math.pow(wd.lum, 1.2));
+    // under the mouse: the photo's colour, warmed towards red
+    const tr = Math.min(255, wd.r * 0.7 + 90), tg = wd.g * 0.55, tb = wd.b * 0.6;
+    const r = Math.round(grey + (tr - grey) * near), g = Math.round(grey + (tg - grey) * near), b = Math.round(grey + (tb - grey) * near);
+    const lift = near * 6 * Math.sin(t / 400 + wd.seed);
+    ctx.fillStyle = `rgb(${r},${g},${b})`;
+    ctx.fillText(wd.text, wd.x, wd.y - lift);
+  }
+  requestAnimationFrame(draw);
+}
+
+document.getElementById('file').onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(); img.onload = () => layout(img); img.src = URL.createObjectURL(f);
+};
+cv.addEventListener('mousemove', (e) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+cv.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
+document.getElementById('save').onclick = () => { const a = document.createElement('a'); a.download = 'sorry-portrait.png'; a.href = cv.toDataURL(); a.click(); };
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

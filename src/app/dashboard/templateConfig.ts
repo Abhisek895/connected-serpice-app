@@ -866,6 +866,34 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
       },
     ],
   },
+  {
+    id: "christmas-tree-sentences",
+    title: "Christmas Tree of Sentences",
+    hasInstantUse: true,
+    defaultData: { demoId: "christmas-tree-sentences", title: "Merry Christmas", recipientName: "Someone Special" },
+    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "Merry Christmas" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+  },
+  {
+    id: "love-letter-portrait",
+    title: "Love Letter Portrait",
+    hasInstantUse: true,
+    defaultData: { demoId: "love-letter-portrait", title: "Love Letter Portrait", recipientName: "Someone Special" },
+    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "For My Love" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+  },
+  {
+    id: "sorry-portrait",
+    title: "Sorry Portrait",
+    hasInstantUse: true,
+    defaultData: { demoId: "sorry-portrait", title: "Please Forgive Me", recipientName: "Someone Special" },
+    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "I'm Sorry" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+  },
+  {
+    id: "i-miss-you-universe",
+    title: "I Miss You Universe",
+    hasInstantUse: true,
+    defaultData: { demoId: "i-miss-you-universe", title: "I Miss You Universe", recipientName: "Someone Special" },
+    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "I Miss You" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+  },
 ];
 
 /** Find a template class definition by demoId */

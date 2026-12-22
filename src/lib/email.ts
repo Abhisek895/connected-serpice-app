@@ -188,6 +188,10 @@ export async function sendReceiverActionEmail(opts: {
     "jalpaiguri-planner": { emoji: "🌿", headerGradient: "linear-gradient(135deg,#15803d,#22c55e)", accentColor: "#15803d", accentLight: "#f0fdf4", borderColor: "#bbf7d0" },
     "durga-puja":       { emoji: "🌺", headerGradient: "linear-gradient(135deg,#631726,#C0422B)", accentColor: "#631726", accentLight: "#FFF8F0", borderColor: "#D4AF37" },
     "ascii-pixel":      { emoji: "👁️", headerGradient: "linear-gradient(135deg,#00E5FF,#7B68EE)", accentColor: "#0891b2", accentLight: "#ecfeff", borderColor: "#a5f3fc" },
+    "christmas-tree-sentences": { emoji: "🎄", headerGradient: "linear-gradient(135deg,#065f46,#10b981)", accentColor: "#059669", accentLight: "#ecfdf5", borderColor: "#a7f3d0" },
+    "love-letter-portrait":     { emoji: "💌", headerGradient: "linear-gradient(135deg,#e11d48,#fb7185)", accentColor: "#e11d48", accentLight: "#fff1f2", borderColor: "#fecdd3" },
+    "sorry-portrait":           { emoji: "🥺", headerGradient: "linear-gradient(135deg,#9f1239,#f43f5e)", accentColor: "#be123c", accentLight: "#fff1f2", borderColor: "#fda4af" },
+    "i-miss-you-universe":      { emoji: "🌌", headerGradient: "linear-gradient(135deg,#312e81,#6366f1)", accentColor: "#4f46e5", accentLight: "#eef2ff", borderColor: "#c7d2fe" },
   };
   const theme: ThemeCfg = THEME[demoId] || THEME["surprise"];
 

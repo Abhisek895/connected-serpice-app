@@ -34,6 +34,10 @@ const GUEST_SLUG_PREFIX_MAP: Record<string, string> = {
   "jalpaiguri-planner": "dateplan",
   "durga-puja": "puja",
   "ascii-pixel": "ascii",
+  "christmas-tree-sentences": "christmas",
+  "love-letter-portrait": "loveletter",
+  "sorry-portrait": "sorryart",
+  "i-miss-you-universe": "universe",
 };
 
 const CLASS_DEFAULTS: Record<string, any> = {

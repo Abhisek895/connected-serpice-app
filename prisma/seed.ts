@@ -52,6 +52,34 @@ async function main() {
       durationDays: 7,
       isActive: true,
     },
+    {
+      name: "christmas-tree-sentences",
+      isPremium: true,
+      price: 2100,
+      durationDays: 7,
+      isActive: true,
+    },
+    {
+      name: "love-letter-portrait",
+      isPremium: true,
+      price: 2100,
+      durationDays: 7,
+      isActive: true,
+    },
+    {
+      name: "sorry-portrait",
+      isPremium: true,
+      price: 2100,
+      durationDays: 7,
+      isActive: true,
+    },
+    {
+      name: "i-miss-you-universe",
+      isPremium: true,
+      price: 2100,
+      durationDays: 7,
+      isActive: true,
+    },
   ];
 
   const coupons = [

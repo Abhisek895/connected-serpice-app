@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I miss you · a universe of words · @arpita_techai</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #020208; font-family: system-ui, sans-serif; }
+  #ui { position: fixed; left: 12px; top: 12px; display: flex; gap: 8px; z-index: 2; }
+  button { background: #1d1220; color: #ffd6ea; border: 1px solid #6b3657; border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+  #credit { position: fixed; right: 12px; bottom: 10px; color: #f6e6ee; font-size: 12px; opacity: .55; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="ui"><button id="go">✨ Assemble the universe</button></div>
+<div id="credit">made by @arpita_techai</div>
+<script type="module">
+// A tiny universe where every dot of the orbits is the sentence "I miss you".
+// Press the button: the words fly in from far away and settle into rings around the sun.
+// Drag to look around, scroll to zoom.  by @arpita_techai — a simple starter version.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const PHRASES = ['I miss you', 'मुझे तुम्हारी याद आती है', 'তোমাকে মনে পড়ে', 'Te extraño', 'Tu me manques', 'Mi manchi', '보고 싶어', '会いたい', 'Ich vermisse dich', 'Seni özledim'];
+const RINGS = [8, 13, 19, 26];          // orbit radii
+const PER_RING = 140;                    // words on each ring
+
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 1000); camera.position.set(0, 26, 46);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+
+// background stars
+const sg = new THREE.BufferGeometry(), sp = [];
+for (let i = 0; i < 3000; i++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(300 + Math.random() * 200); sp.push(v.x, v.y, v.z); }
+sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.8 })));
+
+// the sun: a sphere and a soft glow
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(3, 48, 32), new THREE.MeshBasicMaterial({ color: 0xffa040 })));
+const glowCanvas = document.createElement('canvas'); glowCanvas.width = glowCanvas.height = 128; const gx = glowCanvas.getContext('2d');
+const grd = gx.createRadialGradient(64, 64, 0, 64, 64, 64); grd.addColorStop(0, 'rgba(255,190,110,1)'); grd.addColorStop(1, 'rgba(255,120,80,0)'); gx.fillStyle = grd; gx.fillRect(0, 0, 128, 128);
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(glowCanvas), blending: THREE.AdditiveBlending, depthWrite: false })); glow.scale.setScalar(18); scene.add(glow);
+
+// one small texture per phrase
+const textures = PHRASES.map((p) => { const c = document.createElement('canvas'); c.width = 512; c.height = 64; const x = c.getContext('2d');
+  x.font = '600 40px serif'; x.fillStyle = '#ffd1e6'; x.textBaseline = 'middle'; x.fillText(p, 8, 34);
+  const t = new THREE.CanvasTexture(c); t.userData = { w: Math.min(1, (x.measureText(p).width + 16) / 512) }; return t; });
+
+// the words: each knows its ring, its angle, and where it starts (far away)
+const words = [];
+RINGS.forEach((r, ri) => {
+  for (let k = 0; k < PER_RING; k++) {
+    const tex = textures[Math.floor(Math.random() * textures.length)];
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85 }));
+    s.scale.set(4, 0.5, 1);
+    const start = new THREE.Vector3().randomDirection().multiplyScalar(90 + Math.random() * 40);
+    words.push({ s, r, a: (k / PER_RING) * Math.PI * 2, start, delay: ri * 0.4 + Math.random() * 1.2 });
+    s.position.copy(start); scene.add(s);
+  }
+});
+
+let t0 = null;   // time when "assemble" was pressed
+document.getElementById('go').onclick = () => { t0 = performance.now() / 1000; };
+const ease = (x) => 1 - Math.pow(1 - x, 3);
+
+renderer.setAnimationLoop((ms) => {
+  const t = ms / 1000;
+  for (const w of words) {
+    const speed = 0.4 / Math.pow(w.r, 0.8);                      // inner rings turn faster
+    const ang = w.a + t * speed;
+    const target = new THREE.Vector3(Math.cos(ang) * w.r, 0, Math.sin(ang) * w.r);
+    const k = t0 === null ? 0 : ease(Math.min(1, Math.max(0, (t - t0 - w.delay) / 2.5)));
+    w.s.position.lerpVectors(w.start, target, k);
+  }
+  controls.update(); renderer.render(scene, camera);
+});
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+</script>
+</body>
+</html>

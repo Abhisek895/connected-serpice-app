@@ -268,6 +268,10 @@ export async function createInstantEventFromTemplate(themeName: string, title?: 
       hasDefaultMusic: true,
       audioUrl: "/demos/ascii-pixel/eye.mp3",
     },
+    "christmas-tree-sentences": { title: "Merry Christmas", recipientName: "Someone Special" },
+    "love-letter-portrait": { title: "Love Letter Portrait", recipientName: "Someone Special" },
+    "sorry-portrait": { title: "Please Forgive Me", recipientName: "Someone Special" },
+    "i-miss-you-universe": { title: "I Miss You Universe", recipientName: "Someone Special" },
   };
 
   const classDefaults = CLASS_DEFAULTS[demoId || ""] || {

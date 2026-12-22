@@ -9,6 +9,7 @@ import ImSorryTemplate from "./templates/ImSorryTemplate";
 import DurgaPujaTemplate from "./templates/DurgaPujaTemplate";
 import SharodyaWhisperTemplate from "./templates/SharodyaWhisperTemplate";
 import AsciiPixelTemplate from "./templates/AsciiPixelTemplate";
+import CreativeReelTemplate from "./templates/CreativeReelTemplate";
 import { RecipientActionBar } from "@/components/ui/RecipientActionBar";
 
 type MediaItem = {
@@ -61,6 +62,13 @@ export default function ProposalClient(props: ProposalClientProps) {
     content = <SharodyaWhisperTemplate {...props} />;
   } else if (demoId === "ascii-pixel") {
     content = <AsciiPixelTemplate {...props} />;
+  } else if (
+    demoId === "christmas-tree-sentences" ||
+    demoId === "love-letter-portrait" ||
+    demoId === "sorry-portrait" ||
+    demoId === "i-miss-you-universe"
+  ) {
+    content = <CreativeReelTemplate {...props} />;
   } else if (demoId === "surprise") {
     content = <RomanticLoveTemplate {...props} />;
   }
