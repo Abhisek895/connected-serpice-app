@@ -857,14 +857,6 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
             hint: "Upload a photo or a short video (max 2MB). Leave empty to use the signature looping eye ASCII animation.",
           },
           {
-            key: "asciiRotate",
-            label: "Rotate Media (degrees)",
-            type: "text",
-            placeholder: "0",
-            hint: "Use 90, 180, or 270 if your uploaded photo or video looks sideways.",
-            presetSuggestions: ["0", "90", "180", "270"],
-          },
-          {
             key: "_audio",
             label: "Background Music (optional)",
             type: "file-audio",

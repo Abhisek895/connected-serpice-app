@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   X, ChevronRight, ChevronLeft, Loader2, Send,
   CheckCircle2, Copy, ExternalLink, Image as ImageIcon, Music, Play, Pause,
-  AlertCircle, MessageCircle, Smartphone, Edit3, SlidersHorizontal,
+  AlertCircle, MessageCircle, Smartphone, Edit3, SlidersHorizontal, RotateCw,
 } from "lucide-react";
 import { getTemplateClass, TemplateClass, TemplateField } from "./templateConfig";
 import { demos } from "./demoConfig";
@@ -930,15 +930,29 @@ export default function CustomizeModal({ demoId, editEventId, editSlug, isPremiu
 
                       {/* Fields */}
                       {step.fields.map((field) => (
-                        <FieldInput
-                          key={field.key}
-                          field={field}
-                          value={formValues[field.key]}
-                          onChange={(val) => handleFieldChange(field.key, val)}
-                          onFileChange={handleFileChange}
-                          fileStatus={fileStatuses[field.key] as any}
-                          isLoading={isLoading || isSubmitting}
-                        />
+                        <div key={field.key} className="space-y-2">
+                          <FieldInput
+                            field={field}
+                            value={formValues[field.key]}
+                            onChange={(val) => handleFieldChange(field.key, val)}
+                            onFileChange={handleFileChange}
+                            fileStatus={fileStatuses[field.key] as any}
+                            isLoading={isLoading || isSubmitting}
+                          />
+                          {demoId === "ascii-pixel" && field.key === "_photo" && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const next = ((Number(formValues["asciiRotate"] || 0) || 0) + 90) % 360;
+                                handleFieldChange("asciiRotate", String(next));
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition cursor-pointer"
+                            >
+                              <RotateCw className="w-3.5 h-3.5 text-rose-500" />
+                              Rotate{Number(formValues["asciiRotate"] || 0) ? ` (${formValues["asciiRotate"]}°)` : ""}
+                            </button>
+                          )}
+                        </div>
                       ))}
                     </motion.div>
                   </AnimatePresence>
