@@ -60,6 +60,32 @@ function layout(img) {
   document.getElementById('hint').style.display = 'none';
 }
 
+function showImage(img) {
+  try {
+    layout(img);
+    return true;
+  } catch {
+    const hint = document.getElementById('hint');
+    hint.textContent = 'This photo could not be loaded. Choose another one.';
+    hint.style.display = 'block';
+    return false;
+  }
+}
+
+function loadPhotoUrl(url) {
+  const img = new Image();
+  if (!url.startsWith('data:')) img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    if (showImage(img)) document.getElementById('ui').style.display = 'none';
+  };
+  img.onerror = () => {
+    const hint = document.getElementById('hint');
+    hint.textContent = 'This photo could not be loaded. Choose another one.';
+    hint.style.display = 'block';
+  };
+  img.src = url;
+}
+
 function draw(t) {
   ctx.fillStyle = '#050307'; ctx.fillRect(0, 0, W, H);
   ctx.font = `600 ${FONT_PX}px serif`;
@@ -77,8 +103,13 @@ function draw(t) {
 
 document.getElementById('file').onchange = (e) => {
   const f = e.target.files[0]; if (!f) return;
-  const img = new Image(); img.onload = () => layout(img); img.src = URL.createObjectURL(f);
+  const img = new Image(); img.onload = () => showImage(img); img.src = URL.createObjectURL(f);
 };
+window.addEventListener('message', (event) => {
+  if (event.origin !== window.location.origin) return;
+  if (event.data?.type !== 'love-letter-portrait:set-photo') return;
+  if (typeof event.data.photoUrl === 'string' && event.data.photoUrl) loadPhotoUrl(event.data.photoUrl);
+});
 cv.addEventListener('mousemove', (e) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
 cv.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
 document.getElementById('save').onclick = () => { const a = document.createElement('a'); a.download = 'love-letter-portrait.png'; a.href = cv.toDataURL(); a.click(); };

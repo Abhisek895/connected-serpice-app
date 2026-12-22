@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import OurStoryWatermark from "./OurStoryWatermark";
+import LoveLetterPortraitFrame from "@/components/ui/LoveLetterPortraitFrame";
+import ChristmasTreeFrame from "@/components/ui/ChristmasTreeFrame";
 import type { ProposalClientProps } from "./RomanticLoveTemplate";
 
 /**
@@ -11,8 +13,9 @@ import type { ProposalClientProps } from "./RomanticLoveTemplate";
  * with zero extra Next.js bundle weight.
  */
 export default function CreativeReelTemplate(props: ProposalClientProps) {
-  const { demoId = "love-letter-portrait", title, _audio, audioUrl, media = [] } = props;
+  const { demoId = "love-letter-portrait", title, _photo, photoUrl, _audio, audioUrl, media = [] } = props;
   const resolvedAudio = _audio || audioUrl || media.find((m) => m.type === "AUDIO")?.url || null;
+  const resolvedPhoto = _photo || photoUrl || media.find((m) => m.type === "IMAGE")?.url || "";
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isMuted, setIsMuted] = useState(true);
 
@@ -30,14 +33,20 @@ export default function CreativeReelTemplate(props: ProposalClientProps) {
 
   return (
     <div className="fixed inset-0 w-full h-[100dvh] bg-black overflow-hidden">
-      <iframe
-        src={`/demos/${demoId}/index.html`}
-        title={title || demoId}
-        className="w-full h-full border-0 block"
-        allow="autoplay; fullscreen"
-      />
+      {demoId === "christmas-tree-sentences" ? (
+        <ChristmasTreeFrame audioUrl={resolvedAudio || undefined} />
+      ) : demoId === "love-letter-portrait" ? (
+        <LoveLetterPortraitFrame photoUrl={resolvedPhoto} className="h-[100dvh]" />
+      ) : (
+        <iframe
+          src={`/demos/${demoId}/index.html`}
+          title={title || demoId}
+          className="w-full h-full border-0 block"
+          allow="autoplay; fullscreen"
+        />
+      )}
 
-      {resolvedAudio && (
+      {resolvedAudio && demoId !== "christmas-tree-sentences" && (
         <>
           <audio ref={audioRef} src={resolvedAudio} loop preload="auto" muted={isMuted} />
           <button

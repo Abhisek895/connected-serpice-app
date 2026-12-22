@@ -8,6 +8,8 @@ import { RecipientActionBar } from "@/components/ui/RecipientActionBar";
 import AsciiPixelCanvas from "../AsciiPixelCanvas";
 import { useSession } from "next-auth/react";
 import { useRef, useCallback } from "react";
+import LoveLetterPortraitFrame from "./LoveLetterPortraitFrame";
+import ChristmasTreeFrame from "./ChristmasTreeFrame";
 
 function TextArtPortraitMock({
   src,
@@ -390,6 +392,42 @@ export default function AutoClickSimulatedPreview({
   };
 
   const isDarkCanvas = isSurprise && simStage !== "landing";
+
+  if (demoId === "christmas-tree-sentences") {
+    const christmasAudio = formValues["_audio"] || formValues["audioUrl"] || defaultData["audioUrl"] || "";
+    return (
+      <div className="w-full flex flex-col items-center select-none">
+        <div className="text-center mb-2 sm:mb-3">
+          <h3 className="text-sm sm:text-base font-black text-slate-900 tracking-tight">
+            Here&apos;s what <span className="text-rose-500">{displayRecipient}</span> will see
+          </h3>
+        </div>
+        <div className="w-full max-w-[240px] bg-slate-950 p-2 rounded-[30px] shadow-2xl border-4 border-slate-800">
+          <div className="h-[410px] w-full overflow-hidden rounded-[22px]">
+            <ChristmasTreeFrame audioUrl={christmasAudio || undefined} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (demoId === "love-letter-portrait") {
+    const portraitPhoto = formValues["_photo"] || formValues["photoUrl"] || defaultData["_photo"] || defaultData["photoUrl"] || "";
+    return (
+      <div className="w-full flex flex-col items-center select-none">
+        <div className="text-center mb-2 sm:mb-3">
+          <h3 className="text-sm sm:text-base font-black text-slate-900 tracking-tight">
+            Here&apos;s what <span className="text-rose-500">{displayRecipient}</span> will see
+          </h3>
+        </div>
+        <div className="w-full max-w-[240px] bg-slate-950 p-2 rounded-[30px] shadow-2xl border-4 border-slate-800">
+          <div className="h-[410px] w-full overflow-hidden rounded-[22px] bg-[#050307]">
+            <LoveLetterPortraitFrame photoUrl={portraitPhoto} />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full flex flex-col items-center select-none animate-in fade-in duration-300 relative">

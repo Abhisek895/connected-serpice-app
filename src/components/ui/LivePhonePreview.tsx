@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Music, MousePointer2, Eye } from "lucide-react";
 import { RecipientActionBar } from "./RecipientActionBar";
 import AsciiPixelCanvas from "../AsciiPixelCanvas";
+import LoveLetterPortraitFrame from "./LoveLetterPortraitFrame";
+import ChristmasTreeFrame from "./ChristmasTreeFrame";
 
 // ─── Text-Art Portrait Mock (matches real RomanticLoveTemplate effect) ─────────
 function SurpriseTextArtPortrait({
@@ -450,8 +452,36 @@ export default function LivePhonePreview({ demoId, formValues, defaultData, curr
     : defaultData["_photo"] || defaultData["photo"] || "/demos/birthday-wish/s0.jpeg";
 
   const photoUrl = formValues["_photo"] || formValues["_photo1"] || formValues["photoUrl"] || defaultData["_photo"] || defaultData["photo"] || "/demos/surprise/cute_woman.png";
+  const loveLetterPhoto = formValues["_photo"] || formValues["photoUrl"] || defaultData["_photo"] || defaultData["photoUrl"] || "";
+  const christmasAudio = formValues["_audio"] || formValues["audioUrl"] || defaultData["audioUrl"] || "";
 
   const isStep2 = currentStep === 1;
+
+  if (demoId === "christmas-tree-sentences") {
+    return (
+      <div className="w-full max-w-[290px] sm:max-w-[280px] mx-auto flex flex-col items-center select-none gap-2">
+        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Live Recipient Preview</p>
+        <div className="w-full bg-slate-900 p-2 rounded-[30px] shadow-2xl border-4 border-slate-800">
+          <div className="h-[430px] w-full overflow-hidden rounded-[22px]">
+            <ChristmasTreeFrame audioUrl={christmasAudio || undefined} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (demoId === "love-letter-portrait") {
+    return (
+      <div className="w-full max-w-[290px] sm:max-w-[280px] mx-auto flex flex-col items-center select-none gap-2">
+        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Live Recipient Preview</p>
+        <div className="w-full bg-slate-900 p-2 rounded-[30px] shadow-2xl border-4 border-slate-800">
+          <div className="h-[430px] w-full overflow-hidden rounded-[22px] bg-[#050307]">
+            <LoveLetterPortraitFrame photoUrl={loveLetterPhoto} />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // ── Romantic Surprise: render full animated simulation in place of the phone ──
   if (isSurprise) {

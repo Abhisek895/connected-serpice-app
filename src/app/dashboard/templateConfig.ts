@@ -872,7 +872,7 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
     title: "Christmas Tree of Sentences",
     hasInstantUse: true,
     defaultData: { demoId: "christmas-tree-sentences", title: "Merry Christmas", recipientName: "Someone Special" },
-    steps: [{ title: "Personalize", description: "Add title and optional background music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "Merry Christmas" }, { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*" }] }],
+    steps: [{ title: "Personalize", description: "A festive instrumental is included; add a title or choose replacement music.", fields: [{ key: "title", label: "Title", type: "text", placeholder: "Merry Christmas" }, { key: "_audio", label: "Replace Background Music (optional)", type: "file-audio", accept: "audio/*", hint: "A Christmas instrumental is included by default. Max 2MB." }] }],
   },
   {
     id: "love-letter-portrait",
@@ -886,9 +886,10 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
     steps: [
       {
         title: "Personalize",
-        description: "Add title and optional background music.",
+        description: "Add a title, optional recipient photo, and optional background music.",
         fields: [
           { key: "title", label: "Title", type: "text", placeholder: "Love Letter Portrait" },
+          { key: "_photo", label: "Recipient Photo (optional)", type: "file-image", accept: "image/*", hint: "The portrait opens with this photo. The recipient can replace it." },
           { key: "_audio", label: "Background Music (optional)", type: "file-audio", accept: "audio/*", hint: "Max 2MB." },
         ],
       },
