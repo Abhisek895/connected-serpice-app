@@ -791,6 +791,87 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
       },
     ],
   },
+  {
+    id: "ascii-pixel",
+    title: "ASCII Pixel Eyes 👁️",
+    hasInstantUse: true,
+    defaultData: {
+      demoId: "ascii-pixel",
+      title: "Your Eyes Tell a Story",
+      question: "Every pixel reminds me of you.",
+      acceptBtn: "Loved It",
+      rejectBtn: "Replay ASCII",
+      recipientName: "Someone Special",
+      loveMessage: "Every pixel tells a story, one character at a time — and somehow every frame still reminds me of your eyes.\n\nThank you for bringing colour into my black-and-white moments.",
+      asciiMode: "color",
+      asciiCols: "110",
+    },
+    steps: [
+      {
+        title: "Cover & Heartfelt Message",
+        description: "Customize the opening title, recipient name, and the secret letter revealed after the ASCII animation.",
+        fields: [
+          {
+            key: "title",
+            label: "Opening Title",
+            type: "text",
+            placeholder: "Your Eyes Tell a Story",
+            presetSuggestions: [
+              "Your Eyes Tell a Story",
+              "Every Pixel Reminds Me of You",
+              "Lost in Your Eyes",
+            ],
+          },
+          {
+            key: "recipientName",
+            label: "Recipient Name",
+            type: "text",
+            placeholder: "Someone Special",
+            presetSuggestions: ["Someone Special", "My Love", "My Favorite Person"],
+          },
+          {
+            key: "loveMessage",
+            label: "Secret Letter Message",
+            type: "textarea",
+            placeholder: "Write your message revealed after the ASCII animation...",
+            hint: "Shown with a typewriter reveal inside the message modal.",
+            presetSuggestions: [
+              "Every pixel tells a story, one character at a time — and somehow every frame still reminds me of your eyes.\n\nThank you for bringing colour into my black-and-white moments.",
+              "Even reduced to simple characters, I would recognize you in a heartbeat. You are my favorite view.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Media & ASCII Style",
+        description: "Optionally replace the default eye animation with your own photo and add background music.",
+        fields: [
+          {
+            key: "_photo",
+            label: "Custom Photo (optional)",
+            type: "file-image",
+            accept: "image/*",
+            hint: "Leave empty to use the signature looping eye ASCII animation.",
+          },
+          {
+            key: "asciiMode",
+            label: "Default ASCII Mode (color or mono)",
+            type: "text",
+            placeholder: "color",
+            hint: "Type 'color' for RGB colour ASCII or 'mono' for classic white ASCII.",
+            presetSuggestions: ["color", "mono"],
+          },
+          {
+            key: "_audio",
+            label: "Background Music (optional)",
+            type: "file-audio",
+            accept: "audio/*",
+            hint: "Optional romantic track that plays once they tap Reveal. Max 2MB.",
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 /** Find a template class definition by demoId */

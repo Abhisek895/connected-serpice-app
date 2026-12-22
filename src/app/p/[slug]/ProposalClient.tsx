@@ -8,6 +8,7 @@ import SheCantSayNoTemplate from "./templates/SheCantSayNoTemplate";
 import ImSorryTemplate from "./templates/ImSorryTemplate";
 import DurgaPujaTemplate from "./templates/DurgaPujaTemplate";
 import SharodyaWhisperTemplate from "./templates/SharodyaWhisperTemplate";
+import AsciiPixelTemplate from "./templates/AsciiPixelTemplate";
 import { RecipientActionBar } from "@/components/ui/RecipientActionBar";
 
 type MediaItem = {
@@ -58,6 +59,8 @@ export default function ProposalClient(props: ProposalClientProps) {
     content = <DurgaPujaTemplate {...props} />;
   } else if (demoId === "puja-whisper" || demoId === "sharodya-whisper") {
     content = <SharodyaWhisperTemplate {...props} />;
+  } else if (demoId === "ascii-pixel") {
+    content = <AsciiPixelTemplate {...props} />;
   } else if (demoId === "surprise") {
     content = <RomanticLoveTemplate {...props} />;
   }
@@ -65,8 +68,11 @@ export default function ProposalClient(props: ProposalClientProps) {
   const url = typeof window !== "undefined" ? window.location.href : "";
   const isPuja = demoId === "durga-puja" || demoId === "puja";
   const isWhisper = demoId === "puja-whisper" || demoId === "sharodya-whisper";
+  const isAscii = demoId === "ascii-pixel";
 
-  const themeColors = isWhisper
+  const themeColors = isAscii
+    ? { primary: "#00E5FF", secondary: "#7B68EE" }
+    : isWhisper
     ? { primary: "#E8791A", secondary: "#F4B942" }
     : isPuja
     ? { primary: "#631726", secondary: "#D4AF37" }

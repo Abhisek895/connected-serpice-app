@@ -1,4 +1,4 @@
-import { Compass, Flame, Gift, Heart, HeartHandshake, Music } from "lucide-react";
+import { Compass, Eye, Flame, Gift, Heart, HeartHandshake, Music } from "lucide-react";
 
 export type DemoItem = {
   id: string;
@@ -151,5 +151,20 @@ export const demos: DemoItem[] = [
     hasInstantUse: true,
     price: 1500,
     durationDays: 14
+  },
+  {
+    id: "ascii-pixel",
+    title: "ASCII Pixel Eyes 👁️",
+    badge: "Instant Available",
+    badgeColor: "bg-cyan-500 text-slate-950",
+    description: "Turns pixels into live colourful RGB ASCII characters with Color/Mono toggle, detail control, & heartfelt letter reveal.",
+    previewUrl: "/demos/ascii-pixel/index.html",
+    builderTheme: "Romantic",
+    image: "/demos/ascii-pixel/thumb_ascii-pixel.jpg",
+    icon: Eye,
+    borderColor: "border-cyan-300",
+    hasInstantUse: true,
+    price: 2100,
+    durationDays: 7
   }
 ];

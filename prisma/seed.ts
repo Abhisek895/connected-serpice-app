@@ -45,6 +45,13 @@ async function main() {
       durationDays: 7,
       isActive: true,
     },
+    {
+      name: "ascii-pixel",
+      isPremium: true,
+      price: 2100, // ₹21
+      durationDays: 7,
+      isActive: true,
+    },
   ];
 
   const coupons = [

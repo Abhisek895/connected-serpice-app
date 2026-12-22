@@ -256,6 +256,16 @@ export async function createInstantEventFromTemplate(themeName: string, title?: 
       audioUrl: "https://k4q9rpuc4cgssyjq.public.blob.vercel-storage.com/audio/mayabono_biharini_horini.mp3",
       hasSummaryCard: true,
     },
+    "ascii-pixel": {
+      title: "Your Eyes Tell a Story",
+      question: "Every pixel reminds me of you.",
+      acceptBtn: "Loved It",
+      rejectBtn: "Replay ASCII",
+      recipientName: "Someone Special",
+      loveMessage: "Every pixel tells a story, one character at a time — and somehow every frame still reminds me of your eyes.\n\nThank you for bringing colour into my black-and-white moments.",
+      asciiMode: "color",
+      asciiCols: "110",
+    },
   };
 
   const classDefaults = CLASS_DEFAULTS[demoId || ""] || {

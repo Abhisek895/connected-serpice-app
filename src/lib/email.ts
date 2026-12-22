@@ -187,6 +187,7 @@ export async function sendReceiverActionEmail(opts: {
     "date-planner":     { emoji: "🌸", headerGradient: "linear-gradient(135deg,#0f766e,#14b8a6)", accentColor: "#0f766e", accentLight: "#f0fdfa", borderColor: "#99f6e4" },
     "jalpaiguri-planner": { emoji: "🌿", headerGradient: "linear-gradient(135deg,#15803d,#22c55e)", accentColor: "#15803d", accentLight: "#f0fdf4", borderColor: "#bbf7d0" },
     "durga-puja":       { emoji: "🌺", headerGradient: "linear-gradient(135deg,#631726,#C0422B)", accentColor: "#631726", accentLight: "#FFF8F0", borderColor: "#D4AF37" },
+    "ascii-pixel":      { emoji: "👁️", headerGradient: "linear-gradient(135deg,#00E5FF,#7B68EE)", accentColor: "#0891b2", accentLight: "#ecfeff", borderColor: "#a5f3fc" },
   };
   const theme: ThemeCfg = THEME[demoId] || THEME["surprise"];
 
@@ -212,6 +213,7 @@ export async function sendReceiverActionEmail(opts: {
     "jalpaiguri-planner": { ACCEPTED: datePlanMeta ? "She Confirmed the Date! 🗓️💖" : "She Said Yes to the Date! 🌿" },
     "durga-puja":       { ACCEPTED: "She Responded to Your Puja Invitation! 🌺" },
     "puja-whisper":     { ACCEPTED: "She Responded to Your Puja Invitation! 🌺" },
+    "ascii-pixel":      { ACCEPTED: "She Loved Your ASCII Pixel Story! 👁️", REJECTED: "She Viewed Your ASCII Pixel Story! 👁️" },
   };
   
   const defaultHeadline = metadata?.recipientName ? `${metadata.recipientName} Responded! ${theme.emoji}` : `She Responded! ${theme.emoji}`;

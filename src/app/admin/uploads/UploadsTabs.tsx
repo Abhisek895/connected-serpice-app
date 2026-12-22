@@ -859,6 +859,7 @@ export default function UploadsTabs({ usersData = [], allEvents = [], blobs = []
                     <option value="demos/surprise">demos/surprise/</option>
                     <option value="demos/birthday-wish">demos/birthday-wish/</option>
                     <option value="demos/im-sorry">demos/im-sorry/</option>
+                    <option value="demos/ascii-pixel">demos/ascii-pixel/</option>
                   </select>
                 </div>
 

@@ -51,6 +51,11 @@ const TEMPLATE_META: Record<string, { emoji: string; ogTitle: (name?: string) =>
     ogTitle: (name) => `${name ? name + " invited" : "Someone invited"} you to Durga Puja! 🌺`,
     ogDesc: "A cinematic Durga Puja invitation created specially for you. Tap to open! ✨",
   },
+  "ascii-pixel": {
+    emoji: "👁️",
+    ogTitle: (name) => `${name ? name + " made" : "Someone made"} an ASCII Pixel story for you`,
+    ogDesc: "Every pixel turns into colourful characters — tap to reveal your personal ASCII experience.",
+  },
 };
 
 import { headers } from "next/headers";

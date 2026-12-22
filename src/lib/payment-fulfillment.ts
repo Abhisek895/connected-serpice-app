@@ -33,6 +33,7 @@ const GUEST_SLUG_PREFIX_MAP: Record<string, string> = {
   "date-planner": "dateplan",
   "jalpaiguri-planner": "dateplan",
   "durga-puja": "puja",
+  "ascii-pixel": "ascii",
 };
 
 const CLASS_DEFAULTS: Record<string, any> = {
@@ -94,6 +95,16 @@ const CLASS_DEFAULTS: Record<string, any> = {
     hasDefaultMusic: true,
     audioUrl: "https://k4q9rpuc4cgssyjq.public.blob.vercel-storage.com/audio/mayabono_biharini_horini.mp3",
     hasSummaryCard: true,
+  },
+  "ascii-pixel": {
+    title: "Your Eyes Tell a Story",
+    question: "Every pixel reminds me of you.",
+    acceptBtn: "Loved It",
+    rejectBtn: "Replay",
+    recipientName: "Someone Special",
+    loveMessage: "Every pixel tells a story, one character at a time — and somehow every frame still reminds me of your eyes.\n\nThank you for bringing colour into my black-and-white moments.",
+    asciiMode: "color",
+    asciiCols: "110",
   },
 };
 

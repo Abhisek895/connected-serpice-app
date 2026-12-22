@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, MousePointer2, ShieldCheck, Zap, Share2, Check, Lock, X, Gift, Flame } from "lucide-react";
+import { Heart, MousePointer2, ShieldCheck, Zap, Share2, Check, Lock, X, Gift, Flame, Eye } from "lucide-react";
 import CanvasConfetti from "./CanvasConfetti";
 import { RecipientActionBar } from "@/components/ui/RecipientActionBar";
+import AsciiPixelCanvas from "../AsciiPixelCanvas";
 import { useSession } from "next-auth/react";
 import { useRef, useCallback } from "react";
 
@@ -139,6 +140,9 @@ export default function AutoClickSimulatedPreview({
   const isProposal = demoId === "she-cant-say-no" || demoId === "nasamajh-lakri";
   const isApology = demoId === "im-sorry" || demoId === "apology";
   const isPuja = demoId === "durga-puja" || demoId === "puja";
+  const isAsciiPixel = demoId === "ascii-pixel";
+  const asciiMode = (formValues["asciiMode"] || defaultData["asciiMode"] || "color").toLowerCase() === "mono" ? "mono" : "color";
+  const asciiMediaUrl = formValues["_photo"] || formValues["_photo1"] || defaultData["_photo"] || defaultData["photo"] || "/demos/ascii-pixel/eye.mp4";
 
   // Dynamic Admin Pricing State
   const [pricing, setPricing] = useState({
@@ -313,6 +317,16 @@ export default function AutoClickSimulatedPreview({
       runSheCantSayNoCycle();
     } else if (demoId === "nasamajh-lakri") {
       runNasamajhCycle();
+    } else if (isAsciiPixel) {
+      const runAsciiCycle = () => {
+        setSimStage("landing");
+        setTriggerConfetti(false);
+        timers.push(setTimeout(() => setSimStage("portrait"), 1800));
+        timers.push(setTimeout(() => setSimStage("read_letter"), 5200));
+        timers.push(setTimeout(() => setSimStage("accepted"), 7600));
+        timers.push(setTimeout(runAsciiCycle, 9800));
+      };
+      runAsciiCycle();
     } else {
       runGenericCycle();
     }
@@ -366,6 +380,7 @@ export default function AutoClickSimulatedPreview({
     if (isSurprise && simStage !== "landing" && simStage !== "tap_heart") return "bg-black";
     if (isSurprise && (simStage === "landing" || simStage === "tap_heart")) return ""; // Handled by inline style
     if (isPuja) return "bg-[#161413]";
+    if (isAsciiPixel) return "bg-black";
     if (isBirthday) return "bg-gradient-to-br from-rose-950 to-black";
     if (isApology) return "bg-[#090312]";
     if (demoId === "she-cant-say-no") return "bg-[#DF98A2]";
@@ -804,6 +819,55 @@ export default function AutoClickSimulatedPreview({
                         </div>
                       </motion.div>
                     ) : null}
+                  </AnimatePresence>
+                ) : isAsciiPixel ? (
+                  /* ASCII Pixel Eyes Flow (Black Canvas, Cyan/Violet Glow, Live ASCII Engine) */
+                  <AnimatePresence mode="wait">
+                    {simStage === "landing" ? (
+                      <motion.div key="ascii_landing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center justify-center h-full space-y-2 px-2 text-center">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[7px] font-mono uppercase tracking-wider text-cyan-300 bg-cyan-400/10 border border-cyan-400/35">
+                          <Eye className="w-2.5 h-2.5" />
+                          For Someone Special
+                        </span>
+                        <h4 className="text-[14px] font-bold bg-gradient-to-r from-cyan-300 via-slate-100 to-indigo-400 bg-clip-text text-transparent leading-snug" style={{ fontFamily: '"Playfair Display", Georgia, serif' }}>
+                          {displayTitle}
+                        </h4>
+                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 text-[8px] font-bold font-mono shadow-lg">
+                          <Heart className="w-2.5 h-2.5 fill-slate-950" />
+                          Tap to Reveal
+                        </span>
+                      </motion.div>
+                    ) : simStage === "portrait" ? (
+                      <motion.div key="ascii_canvas" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center justify-between h-full w-full py-1 gap-1.5">
+                        <span className="text-[7px] font-mono text-cyan-300 bg-slate-900/90 border border-cyan-400/30 px-2 py-0.5 rounded-full">
+                          {asciiMode === "color" ? "RGB Color ASCII" : "Mono White ASCII"}
+                        </span>
+                        <div className="flex-1 w-full rounded-lg overflow-hidden border border-cyan-400/25 bg-black">
+                          <AsciiPixelCanvas src={asciiMediaUrl} mode={asciiMode} compact className="w-full h-full" />
+                        </div>
+                        <span className="px-2.5 py-0.5 rounded-full text-[7px] font-mono text-cyan-300 bg-cyan-400/15 border border-cyan-400/40">
+                          Read My Message
+                        </span>
+                      </motion.div>
+                    ) : (
+                      <motion.div key="ascii_letter" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} className="bg-slate-950/95 border border-cyan-400/35 rounded-xl p-2.5 text-center space-y-1.5 w-full shadow-2xl">
+                        <h4 className="text-[11px] font-bold text-cyan-300" style={{ fontFamily: '"Playfair Display", Georgia, serif' }}>
+                          {simStage === "accepted" ? "Response Saved" : "For Someone Special"}
+                        </h4>
+                        <p className="text-[7.5px] font-mono text-slate-200 leading-relaxed line-clamp-4 text-left bg-black/50 p-1.5 rounded-lg border border-slate-700/50">
+                          {displayMessage}
+                        </p>
+                        <div className="flex justify-center gap-1.5 pt-0.5">
+                          <span className="inline-flex items-center gap-0.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 text-[7px] font-bold font-mono">
+                            <Heart className="w-2 h-2 fill-slate-950" />
+                            {acceptBtn}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-300 text-[7px] font-mono">
+                            {rejectBtn}
+                          </span>
+                        </div>
+                      </motion.div>
+                    )}
                   </AnimatePresence>
                 ) : isPuja ? (
                   /* Durga Puja Cinematic Invitation Flow */

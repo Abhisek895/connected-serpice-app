@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Your Eyes Tell a Story — ASCII Pixel Experience</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000000;
+      color: #f8fafc;
+      font-family: "Fira Code", "Courier New", monospace;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .stage.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.98);
+    }
+
+    /* Ambient ASCII backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(0,229,255,0.16), rgba(123,104,238,0.08) 45%, #000000 78%);
+    }
+    .glyph {
+      position: absolute;
+      color: rgba(0, 229, 255, 0.24);
+      font-weight: 700;
+      font-family: "Courier New", monospace;
+      animation: drift 8s linear infinite;
+    }
+    @keyframes drift {
+      0% { transform: translateY(105vh); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* Stage 1: Cover */
+    #stage-cover { z-index: 10; padding: 24px; text-align: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      margin-bottom: 18px;
+    }
+    .cover-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      line-height: 1.15;
+      background: linear-gradient(135deg, #00e5ff 0%, #e2e8f0 50%, #7b68ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      text-shadow: 0 0 40px rgba(0, 229, 255, 0.2);
+    }
+    .cover-sub {
+      font-size: clamp(0.85rem, 2.5vw, 1rem);
+      color: #94a3b8;
+      max-width: 460px;
+      margin-bottom: 34px;
+      line-height: 1.6;
+    }
+    .reveal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      background: linear-gradient(135deg, #00e5ff, #7b68ee);
+      color: #020617;
+      font-family: "Fira Code", monospace;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .reveal-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 44px rgba(0, 229, 255, 0.55); }
+    .reveal-btn:active { transform: scale(0.97); }
+
+    /* Stage 2: ASCII Player */
+    #stage-ascii { z-index: 20; background: #000000; padding: 14px 12px 92px; gap: 10px; }
+    .player-header {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      z-index: 3;
+    }
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      font-size: 11px;
+      color: #67e8f9;
+    }
+    .canvas-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      background: #000000;
+      box-shadow: 0 0 60px rgba(0, 229, 255, 0.08), inset 0 0 30px rgba(123, 104, 238, 0.08);
+      overflow: hidden;
+      min-height: 0;
+    }
+    #ascii-canvas { display: block; max-width: 100%; max-height: 100%; }
+    .controls-bar {
+      position: fixed;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(9, 13, 24, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      z-index: 30;
+      max-width: calc(100vw - 24px);
+    }
+    .ctrl-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e2e8f0;
+      font-family: "Fira Code", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ctrl-btn.active {
+      background: linear-gradient(135deg, #00e5ff, #7b68ee);
+      color: #020617;
+      border-color: transparent;
+    }
+    .ctrl-btn.cta {
+      background: rgba(0, 229, 255, 0.16);
+      border-color: rgba(0, 229, 255, 0.55);
+      color: #67e8f9;
+    }
+    .slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: #94a3b8;
+      padding: 0 4px;
+    }
+    input[type="range"] {
+      width: 72px;
+      accent-color: #00e5ff;
+      cursor: pointer;
+    }
+
+    /* Stage 3: Message Modal */
+    #stage-message {
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(14px);
+      padding: 20px;
+    }
+    .letter-card {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(9, 13, 24, 0.98));
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 70px rgba(0, 229, 255, 0.15);
+      text-align: center;
+      position: relative;
+    }
+    .letter-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.8);
+      color: #cbd5e1;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .letter-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.55rem;
+      color: #67e8f9;
+      margin-bottom: 14px;
+    }
+    .letter-body {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #e2e8f0;
+      white-space: pre-line;
+      min-height: 76px;
+      margin-bottom: 22px;
+      text-align: left;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .reaction-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-yes {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #00e5ff, #7b68ee);
+      color: #020617;
+      font-family: "Fira Code", monospace;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-no {
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.8);
+      color: #cbd5e1;
+      font-family: "Fira Code", monospace;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .thank-you {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #34d399;
+      font-weight: 700;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" id="ambient-bg"></div>
+
+  <!-- Stage 1: Cover -->
+  <section id="stage-cover" class="stage">
+    <div class="badge">FOR SOMEONE SPECIAL</div>
+    <h1 class="cover-title">Your Eyes Tell a Story</h1>
+    <p class="cover-sub">Every pixel turns into a character — and every frame reminds me of you. Tap below to reveal the colourful ASCII experience.</p>
+    <button class="reveal-btn" id="btn-reveal" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#020617" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      Tap to Reveal
+    </button>
+  </section>
+
+  <!-- Stage 2: Live ASCII Canvas -->
+  <section id="stage-ascii" class="stage hidden">
+    <div class="player-header">
+      <span class="mode-pill" id="mode-indicator">RGB Color ASCII · 110 cols</span>
+      <span style="color:#64748b;font-size:11px;">Live Canvas Engine</span>
+    </div>
+    <div class="canvas-shell" id="canvas-shell">
+      <canvas id="ascii-canvas"></canvas>
+    </div>
+    <div class="controls-bar">
+      <button class="ctrl-btn active" id="btn-color" type="button">Color RGB</button>
+      <button class="ctrl-btn" id="btn-mono" type="button">Mono White</button>
+      <label class="slider-wrap">
+        <span>Detail</span>
+        <input type="range" id="cols-slider" min="60" max="150" value="110" />
+      </label>
+      <button class="ctrl-btn cta" id="btn-letter" type="button">Read My Message</button>
+    </div>
+  </section>
+
+  <!-- Stage 3: Message Modal -->
+  <section id="stage-message" class="stage hidden">
+    <div class="letter-card">
+      <button class="letter-close" id="btn-close-letter" type="button" aria-label="Close">✕</button>
+      <h2 class="letter-title">For Someone Special</h2>
+      <div class="letter-body" id="letter-body"></div>
+      <div class="reaction-row">
+        <button class="btn-yes" id="btn-accept" type="button">Loved It</button>
+        <button class="btn-no" id="btn-replay" type="button">Replay ASCII</button>
+      </div>
+      <div class="thank-you" id="thank-you-msg">Saved to our story — glad it made you smile.</div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const ASCII_CHARS = " .:-=+*#%@";
+      const DEFAULT_MESSAGE = "Every pixel tells a story, one character at a time — and somehow every frame still reminds me of your eyes.\n\nThank you for bringing colour into my black-and-white moments.";
+      let mode = "color";
+      let targetCols = 110;
+      let playing = false;
+      let rafId = null;
+
+      // Ambient drifting glyphs
+      const ambient = document.getElementById("ambient-bg");
+      const sampleGlyphs = ["@", "#", "%", "*", "+", "=", ":", "-", "."];
+      for (let i = 0; i < 22; i++) {
+        const span = document.createElement("span");
+        span.className = "glyph";
+        span.textContent = sampleGlyphs[i % sampleGlyphs.length];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.fontSize = (10 + Math.random() * 10) + "px";
+        span.style.animationDuration = (6 + Math.random() * 8) + "s";
+        span.style.animationDelay = (-Math.random() * 10) + "s";
+        if (i % 3 === 0) span.style.color = "rgba(123, 104, 238, 0.25)";
+        ambient.appendChild(span);
+      }
+
+      const stageCover = document.getElementById("stage-cover");
+      const stageAscii = document.getElementById("stage-ascii");
+      const stageMessage = document.getElementById("stage-message");
+      const canvas = document.getElementById("ascii-canvas");
+      const shell = document.getElementById("canvas-shell");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const offscreen = document.createElement("canvas");
+      const offCtx = offscreen.getContext("2d", { willReadFrequently: true });
+      const modeIndicator = document.getElementById("mode-indicator");
+      const btnColor = document.getElementById("btn-color");
+      const btnMono = document.getElementById("btn-mono");
+      const slider = document.getElementById("cols-slider");
+
+      const video = document.createElement("video");
+      video.src = "./eye.mp4";
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "auto";
+
+      function updateIndicator() {
+        modeIndicator.textContent = (mode === "color" ? "RGB Color ASCII" : "Mono White ASCII") + " · " + targetCols + " cols";
+      }
+
+      function renderFrame() {
+        if (!playing) return;
+        if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
+          const wrapW = Math.max(120, shell.clientWidth || window.innerWidth - 24);
+          const wrapH = Math.max(120, shell.clientHeight || window.innerHeight - 160);
+          ctx.font = 'bold 10px "Courier New", Courier, monospace';
+          const baseCellW = Math.max(1, ctx.measureText("A").width);
+          const baseCellH = 11.5;
+          const cols = Math.max(36, Math.min(targetCols, Math.floor(wrapW / 5.2)));
+          const rows = Math.max(18, Math.round(cols * (video.videoHeight / video.videoWidth) * (baseCellW / baseCellH)));
+          const cellW = Math.min(wrapW / cols, (wrapH / rows) * (baseCellW / baseCellH));
+          const cellH = cellW * (baseCellH / baseCellW);
+          const fontSize = Math.max(4, Math.floor(cellH * 0.96));
+          const drawW = Math.max(1, Math.floor(cols * cellW));
+          const drawH = Math.max(1, Math.floor(rows * cellH));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          if (canvas.width !== Math.floor(drawW * dpr) || canvas.height !== Math.floor(drawH * dpr)) {
+            canvas.width = Math.floor(drawW * dpr);
+            canvas.height = Math.floor(drawH * dpr);
+            canvas.style.width = drawW + "px";
+            canvas.style.height = drawH + "px";
+          }
+          if (offscreen.width !== cols || offscreen.height !== rows) {
+            offscreen.width = cols;
+            offscreen.height = rows;
+          }
+
+          offCtx.drawImage(video, 0, 0, cols, rows);
+          const data = offCtx.getImageData(0, 0, cols, rows).data;
+          const maxIndex = ASCII_CHARS.length - 1;
+
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(0, 0, drawW, drawH);
+          ctx.font = 'bold ' + fontSize + 'px "Courier New", Courier, monospace';
+          ctx.textBaseline = "top";
+          ctx.textAlign = "left";
+
+          if (mode === "mono") {
+            const total = cols * rows;
+            const grays = new Uint8Array(total);
+            let minB = 255, maxB = 0;
+            for (let i = 0; i < total; i++) {
+              const p = i * 4;
+              const b = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+              grays[i] = b;
+              if (b < minB) minB = b;
+              if (b > maxB) maxB = b;
+            }
+            const range = maxB > minB ? maxB - minB : 1;
+            ctx.fillStyle = "#FFFFFF";
+            for (let y = 0; y < rows; y++) {
+              const py = y * cellH;
+              for (let x = 0; x < cols; x++) {
+                const norm = ((grays[y * cols + x] - minB) / range) * 255;
+                const ch = ASCII_CHARS[Math.min(maxIndex, Math.max(0, Math.floor((norm / 255) * maxIndex)))];
+                if (ch !== " ") ctx.fillText(ch, x * cellW, py);
+              }
+            }
+          } else {
+            for (let y = 0; y < rows; y++) {
+              const py = y * cellH;
+              for (let x = 0; x < cols; x++) {
+                const p = (y * cols + x) * 4;
+                const r = data[p], g = data[p + 1], b = data[p + 2];
+                const brightness = 0.299 * r + 0.587 * g + 0.114 * b;
+                const ch = ASCII_CHARS[Math.min(maxIndex, Math.max(0, Math.floor((brightness / 255) * maxIndex)))];
+                if (ch !== " ") {
+                  ctx.fillStyle = "rgb(" + r + "," + g + "," + b + ")";
+                  ctx.fillText(ch, x * cellW, py);
+                }
+              }
+            }
+          }
+          ctx.restore();
+        }
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
+      document.getElementById("btn-reveal").addEventListener("click", function () {
+        stageCover.classList.add("hidden");
+        stageAscii.classList.remove("hidden");
+        playing = true;
+        video.play().catch(function () {});
+        updateIndicator();
+        if (rafId === null) rafId = requestAnimationFrame(renderFrame);
+      });
+
+      btnColor.addEventListener("click", function () {
+        mode = "color";
+        btnColor.classList.add("active");
+        btnMono.classList.remove("active");
+        updateIndicator();
+      });
+
+      btnMono.addEventListener("click", function () {
+        mode = "mono";
+        btnMono.classList.add("active");
+        btnColor.classList.remove("active");
+        updateIndicator();
+      });
+
+      slider.addEventListener("input", function () {
+        targetCols = parseInt(slider.value, 10) || 110;
+        updateIndicator();
+      });
+
+      let typeTimer = null;
+      document.getElementById("btn-letter").addEventListener("click", function () {
+        stageMessage.classList.remove("hidden");
+        const body = document.getElementById("letter-body");
+        body.textContent = "";
+        if (typeTimer) clearInterval(typeTimer);
+        let idx = 0;
+        typeTimer = setInterval(function () {
+          body.textContent += DEFAULT_MESSAGE.charAt(idx);
+          idx++;
+          if (idx >= DEFAULT_MESSAGE.length) clearInterval(typeTimer);
+        }, 22);
+      });
+
+      document.getElementById("btn-close-letter").addEventListener("click", function () {
+        stageMessage.classList.add("hidden");
+      });
+
+      document.getElementById("btn-replay").addEventListener("click", function () {
+        stageMessage.classList.add("hidden");
+        video.currentTime = 0;
+        video.play().catch(function () {});
+      });
+
+      document.getElementById("btn-accept").addEventListener("click", function () {
+        document.getElementById("thank-you-msg").style.display = "block";
+      });
+    })();
+  </script>
+  <script src="/demos/shared-action-bar.js"></script>
+</body>
+</html>
+
