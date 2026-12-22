@@ -39,7 +39,7 @@ export default function DashboardSidebar() {
   const planBadge = planConfig[plan] ?? planConfig.FREE;
 
   const SidebarContent = ({ mobile = false }: { mobile?: boolean }) => (
-    <div className={`flex flex-col h-full min-h-0 overflow-y-auto ${mobile ? "bg-white" : "bg-gradient-to-b from-slate-950 via-slate-900 to-rose-950/40"}`}>
+    <div className={`flex flex-col h-full ${mobile ? "bg-white overflow-y-auto" : "overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-rose-950/40"}`}>
 
       {/* ── Logo ── */}
       <div className={`p-5 border-b ${mobile ? "border-slate-100" : "border-slate-800/60"} flex items-center justify-between`}>
@@ -215,7 +215,7 @@ export default function DashboardSidebar() {
       </AnimatePresence>
 
       {/* ── Desktop Sidebar ── */}
-      <aside className="w-64 hidden md:flex h-[100dvh] sticky top-0 shrink-0 flex-col overflow-y-auto border-r border-slate-800/60 shadow-2xl shadow-slate-950/20">
+      <aside className="w-64 hidden md:flex h-[100dvh] sticky top-0 shrink-0 flex-col overflow-hidden border-r border-slate-800/60 shadow-2xl shadow-slate-950/20">
         <SidebarContent />
       </aside>
     </>
