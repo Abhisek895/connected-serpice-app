@@ -23,6 +23,17 @@ export async function POST(req: Request) {
       );
     }
 
+    const isVideo = (file.type && file.type.startsWith("video/")) || Boolean(file.name?.match(/\.(mp4|webm|mov|m4v|ogv)$/i));
+    if (isVideo && file.size > 2 * 1024 * 1024) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: `Video file size (${(file.size / (1024 * 1024)).toFixed(1)} MB) exceeds the 2.0 MB limit. Please select a smaller video.`,
+        },
+        { status: 400 }
+      );
+    }
+
     if (file.size > 4.5 * 1024 * 1024) {
       return NextResponse.json(
         {

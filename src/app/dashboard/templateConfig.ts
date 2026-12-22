@@ -848,10 +848,10 @@ export const TEMPLATE_CLASSES: TemplateClass[] = [
         fields: [
           {
             key: "_photo",
-            label: "Custom Photo (optional)",
+            label: "Custom Photo or Video (optional)",
             type: "file-image",
-            accept: "image/*",
-            hint: "Leave empty to use the signature looping eye ASCII animation.",
+            accept: "image/*,video/*",
+            hint: "Upload a photo or a short video (max 2MB). Leave empty to use the signature looping eye ASCII animation.",
           },
           {
             key: "asciiMode",

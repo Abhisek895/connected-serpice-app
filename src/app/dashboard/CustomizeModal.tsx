@@ -554,11 +554,19 @@ export default function CustomizeModal({ demoId, editEventId, editSlug, isPremiu
     setError(null);
 
     try {
-      // Validate file size (max 2MB strict limit for audio, max 4.5MB for images/general files)
+      // Validate file size (max 2MB strict limit for audio/video, max 4.5MB for images/general files)
       if (isAudio && file.size > 2 * 1024 * 1024) {
         const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
         throw new Error(
           `Audio file (${sizeMb} MB) exceeds the 2.0 MB limit. Please trim your audio clip to under 2.0 MB.`
+        );
+      }
+
+      const isVideo = (file.type && file.type.startsWith("video/")) || Boolean(file.name?.match(/\.(mp4|webm|mov|m4v|ogv)$/i));
+      if (isVideo && file.size > 2 * 1024 * 1024) {
+        const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+        throw new Error(
+          `Video file (${sizeMb} MB) exceeds the 2.0 MB limit. Please select a smaller video under 2.0 MB.`
         );
       }
 
