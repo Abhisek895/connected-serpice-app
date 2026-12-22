@@ -21,13 +21,13 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="flex flex-col md:flex-row min-h-screen bg-slate-50 font-sans antialiased">
+    <div className="flex flex-col md:flex-row min-h-[100dvh] bg-[#faf8f6] font-sans antialiased overflow-x-hidden">
       {/* Sidebar & Mobile Top Navigation */}
       <DashboardSidebar />
       
       {/* Main Content Viewport */}
-      <main className="flex-1 min-w-0 overflow-y-auto pt-20 md:pt-6">
-        <div className="p-4 sm:p-6 md:p-8 max-w-[1600px] mx-auto w-full">
+      <main className="flex-1 min-w-0 overflow-y-auto pt-16 pb-24 md:pt-6 md:pb-8">
+        <div className="p-3.5 sm:p-6 md:p-8 max-w-[1600px] mx-auto w-full">
           {children}
         </div>
       </main>
@@ -35,7 +35,8 @@ export default async function DashboardLayout({
       {/* Mobile FAB — Create New + */}
       <Link
         href="/dashboard/builder"
-        className="md:hidden fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-rose-500 to-pink-600 text-white font-extrabold text-sm rounded-full shadow-xl shadow-rose-500/40 hover:shadow-rose-500/60 hover:scale-105 transition-all active:scale-95"
+        aria-label="Create new page"
+        className="md:hidden fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-1.5 px-4 min-h-[46px] bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm rounded-full shadow-lg shadow-rose-900/25 transition-all active:scale-95"
       >
         <span className="text-lg leading-none">+</span>
         <span>Create</span>

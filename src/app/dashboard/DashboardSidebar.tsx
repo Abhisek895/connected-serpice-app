@@ -183,7 +183,12 @@ export default function DashboardSidebar() {
             <Bell className="w-5 h-5" />
             {hasUnread && <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white" />}
           </Link>
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition">
+          <button
+            type="button"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 transition"
+          >
             {mobileMenuOpen ? <X className="w-6 h-6 text-rose-500" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
@@ -201,7 +206,7 @@ export default function DashboardSidebar() {
             <motion.div
               initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="md:hidden fixed top-0 right-0 bottom-0 w-4/5 max-w-sm z-50 shadow-2xl overflow-y-auto"
+              className="md:hidden fixed top-0 right-0 bottom-0 w-[85vw] max-w-[320px] z-50 shadow-2xl overflow-y-auto pb-safe"
             >
               <SidebarContent mobile />
             </motion.div>

@@ -565,7 +565,7 @@ export default function LivePhonePreview({ demoId, formValues, defaultData, curr
   }
 
   return (
-    <div className="w-full max-w-[280px] mx-auto select-none">
+    <div className="w-full max-w-[290px] sm:max-w-[280px] mx-auto select-none">
       {/* Outer Phone Frame */}
       <div className="bg-slate-900 p-3 rounded-[38px] shadow-2xl border-4 border-slate-800 relative">
         {/* Dynamic Island / Notch */}

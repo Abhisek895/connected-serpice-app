@@ -27,7 +27,7 @@ export default function OurStoryWatermark({
   }, []);
 
   const handleClick = () => {
-    const url = `https://ourstory.love/?ref=watermark&utm_source=${templateId}&utm_medium=badge&utm_campaign=viral`;
+    const url = `https://www.ourstories.shop/?ref=watermark&utm_source=${templateId}&utm_medium=badge&utm_campaign=viral`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -36,7 +36,7 @@ export default function OurStoryWatermark({
   const isDark = variant === "dark";
 
   const badgeBase =
-    "fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] flex items-center gap-2 cursor-pointer select-none border transition-all duration-300 ease-out focus:outline-none";
+    "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[9999] flex items-center gap-2 cursor-pointer select-none border transition-all duration-300 ease-out focus:outline-none";
 
   const colorClass = isDark
     ? "bg-black/40 border-white/15 text-white hover:bg-rose-500/70 hover:border-rose-400/30 shadow-[0_4px_24px_rgba(0,0,0,0.4)]"

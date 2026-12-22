@@ -1,27 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f6;
+  --foreground: #18181b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-pacifico: var(--font-pacifico), "Pacifico", cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
   background: var(--background);
   color: var(--foreground);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button,
@@ -31,17 +27,34 @@ button,
 
 /* ─── Bengali & Editorial Typography Tokens ───────────────────────────────── */
 .font-bengali {
-  font-family: 'Noto Serif Bengali', -apple-system, BlinkMacSystemFont, serif;
+  font-family: "Noto Serif Bengali", -apple-system, BlinkMacSystemFont, serif;
 }
 
 .font-editorial {
-  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
 }
 
-/* Custom Scrollbars — rose brand color */
+.font-pacifico {
+  font-family: var(--font-pacifico), "Pacifico", cursive;
+}
+
+/* ─── Mobile Ergonomics & Safe-Area Utilities ─────────────────────────────── */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Custom Scrollbars — subtle rose brand color */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #f43f5e transparent;
+  scrollbar-color: #fda4af transparent;
 }
 
 ::-webkit-scrollbar {
@@ -51,11 +64,10 @@ button,
 
 ::-webkit-scrollbar-track {
   background: transparent !important;
-  background-color: transparent !important;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #f43f5e;
+  background-color: #fda4af;
   border-radius: 10px;
 }
 
@@ -63,7 +75,6 @@ button,
   background-color: #e11d48;
 }
 
-/* Hide the up/down arrows on the scrollbar */
 ::-webkit-scrollbar-button {
   display: none;
 }

@@ -83,7 +83,7 @@ export default async function Home({
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800 antialiased overflow-x-hidden">
+    <div className="min-h-[100dvh] bg-[#faf8f6] flex flex-col font-sans text-slate-800 antialiased overflow-x-hidden">
       {/* Header */}
       <header className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2 group">
@@ -179,7 +179,7 @@ export default async function Home({
           <Link href="/dashboard/builder" className="hover:text-rose-500 transition">Builder</Link>
           <Link href="/privacy" className="hover:text-rose-500 transition">Privacy</Link>
           <Link href="/terms" className="hover:text-rose-500 transition">Terms</Link>
-          <a href="mailto:support@ourstory.love" className="hover:text-rose-500 transition">Contact</a>
+          <a href="mailto:support@ourstories.shop" className="hover:text-rose-500 transition">Contact</a>
         </div>
       </footer>
     </div>

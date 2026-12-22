@@ -794,8 +794,8 @@ export default function CustomizeModal({ demoId, editEventId, editSlug, isPremiu
   // ── Published state with Animated Auto-Click Simulation ──
   if (publishedUrl) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md overflow-y-auto w-screen h-screen">
-        <div className="bg-white rounded-3xl p-4 sm:p-5 max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-rose-100 relative">
+      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6 bg-slate-950/80 backdrop-blur-md overflow-y-auto h-[100dvh]">
+        <div className="bg-white rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 max-w-2xl w-full max-h-[94dvh] sm:max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 relative pb-safe">
           <button
             onClick={onClose}
             className="absolute top-3 right-3 text-slate-400 hover:text-slate-600 p-2 rounded-full hover:bg-slate-100 transition z-30"
@@ -940,8 +940,8 @@ export default function CustomizeModal({ demoId, editEventId, editSlug, isPremiu
               </div>
             </div>
 
-            {/* Right Column: Interactive Live Phone Preview (Always Visible On All Screen Sizes) */}
-            <div className="lg:col-span-5 flex flex-col items-center justify-center bg-slate-50 rounded-2xl p-4 border border-slate-100 w-full sticky top-20">
+            {/* Right Column: Interactive Live Phone Preview (Sticky only on desktop) */}
+            <div className="lg:col-span-5 flex flex-col items-center justify-center bg-slate-50 rounded-2xl p-4 border border-slate-200/80 w-full lg:sticky lg:top-20">
               <div className="w-full flex items-center justify-between mb-3 px-1">
                 <p className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                   <Smartphone className="w-4 h-4 text-rose-500" /> Live Recipient View

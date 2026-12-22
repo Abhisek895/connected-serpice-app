@@ -232,7 +232,7 @@ export default function DashboardDemos({
 
   return (
     <>
-      <div className="bg-gradient-to-r from-rose-50/60 via-purple-50/40 to-slate-50 border border-rose-100/80 -mx-4 sm:mx-0 w-[calc(100%+2rem)] sm:w-full rounded-none sm:rounded-3xl border-x-0 sm:border p-3 sm:p-6 md:p-8 shadow-sm relative overflow-hidden mb-8">
+      <div className="bg-white border border-slate-200/80 w-full rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm relative overflow-hidden mb-8">
 
         {/* Toast Notification */}
         <AnimatePresence>
@@ -267,20 +267,20 @@ export default function DashboardDemos({
             </p>
 
             {/* Category Filter Tabs */}
-            <div className="flex flex-wrap gap-2 mt-4">
+            <div className="flex overflow-x-auto scrollbar-none gap-2 mt-4 pb-1 -mx-1 px-1">
               {[
-                { id: "all", label: "🎨 All Templates" },
-                { id: "festival", label: "🌺 Durga Puja / Festival" },
-                { id: "romantic", label: "❤️ Romantic Proposals" },
-                { id: "birthday", label: "🎂 Birthday Cards" },
-                { id: "planner", label: "🌸 Date Planners" },
+                { id: "all", label: "All Templates" },
+                { id: "festival", label: "Festival" },
+                { id: "romantic", label: "Romantic" },
+                { id: "birthday", label: "Birthday" },
+                { id: "planner", label: "Date Planners" },
               ].map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition shadow-xs ${selectedCategory === cat.id
-                    ? "bg-slate-900 text-white shadow-md"
-                    : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+                  className={`px-3.5 py-2 min-h-[38px] rounded-full text-xs font-semibold transition whitespace-nowrap shrink-0 ${selectedCategory === cat.id
+                    ? "bg-slate-900 text-white"
+                    : "bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100"
                     }`}
                 >
                   {cat.label}
@@ -375,12 +375,12 @@ export default function DashboardDemos({
                     target="_blank"
                     rel="noopener noreferrer"
                     data-tour="preview-demo"
-                    className="w-full py-1.5 px-3 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold transition flex items-center justify-between group"
+                    className="w-full py-2 px-3 min-h-[40px] rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition flex items-center justify-between group"
                   >
                     <span className="flex items-center gap-1.5">
                       <Eye className="w-3.5 h-3.5 text-slate-500 group-hover:text-rose-500" /> Preview Demo
                     </span>
-                    <span className="text-[10px] text-slate-400 font-normal">Test Live</span>
+                    <span className="hidden sm:inline text-[10px] text-slate-400 font-normal">Test Live</span>
                   </a>
 
                   {/* Use As-Is (Instant) — only for instant templates */}
@@ -389,7 +389,7 @@ export default function DashboardDemos({
                       onClick={() => handleActionClick(demo.id, "instant")}
                       disabled={isLoadingThis}
                       data-tour="use-as-is"
-                      className="w-full py-2 px-3 rounded-xl bg-rose-500 hover:bg-rose-600 disabled:opacity-70 text-white text-xs font-bold transition shadow-sm shadow-rose-200 flex items-center justify-between"
+                      className="w-full py-2 px-3 min-h-[40px] rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-70 text-white text-xs font-semibold transition shadow-sm flex items-center justify-between"
                     >
                       <span className="flex items-center gap-1.5">
                         {isLoadingThis ? (
@@ -397,9 +397,9 @@ export default function DashboardDemos({
                         ) : (
                           <Zap className="w-3.5 h-3.5 fill-white" />
                         )}
-                        Use As-Is (Instant)
+                        Use As-Is
                       </span>
-                      <span className="text-[10px] bg-rose-600 px-1.5 py-0.5 rounded font-normal">Direct Link</span>
+                      <span className="hidden sm:inline text-[10px] bg-rose-700 px-1.5 py-0.5 rounded font-normal">Instant</span>
                     </button>
                   )}
 
@@ -407,16 +407,16 @@ export default function DashboardDemos({
                   <button
                     onClick={() => handleActionClick(demo.id, "builder")}
                     data-tour="customize-demo"
-                    className={`w-full py-2 px-3 rounded-xl text-white text-xs font-bold transition shadow-sm flex items-center justify-between ${!demo.hasInstantUse
-                      ? "bg-rose-500 hover:bg-rose-600 shadow-rose-200"
+                    className={`w-full py-2 px-3 min-h-[40px] rounded-xl text-white text-xs font-semibold transition shadow-sm flex items-center justify-between ${!demo.hasInstantUse
+                      ? "bg-rose-600 hover:bg-rose-700"
                       : "bg-slate-900 hover:bg-slate-800"
                       }`}
                   >
                     <span className="flex items-center gap-1.5">
                       <Edit3 className="w-3.5 h-3.5" />
-                      Edit & Customize
+                      Edit &amp; Customize
                     </span>
-                    <span className="text-[10px] opacity-80 font-normal">Add Your Text/Photos</span>
+                    <span className="hidden sm:inline text-[10px] opacity-80 font-normal">Personalize</span>
                   </button>
                 </div>
               </motion.div>
