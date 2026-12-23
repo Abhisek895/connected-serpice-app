@@ -11,7 +11,10 @@ export default async function SettingsPage() {
   let userId = session?.user?.id;
 
   if (!userId && session?.user?.email) {
-    const dbUser = await prisma.user.findUnique({ where: { email: session.user.email } });
+    const dbUser = await prisma.user.findUnique({
+      where: { email: session.user.email },
+      select: { id: true },
+    });
     userId = dbUser?.id;
   }
 
@@ -22,6 +25,7 @@ export default async function SettingsPage() {
   // Fetch user data
   const user = await prisma.user.findUnique({
     where: { id: userId },
+    select: { name: true, email: true, plan: true },
   });
 
   // Fetch dynamic upgrade to premium price

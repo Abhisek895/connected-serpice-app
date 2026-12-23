@@ -14,6 +14,13 @@ export default async function NotificationsPage() {
     include: {
       theme: true,
       responses: {
+        select: {
+          id: true,
+          action: true,
+          device: true,
+          browser: true,
+          createdAt: true,
+        },
         orderBy: { createdAt: "desc" }
       }
     },

@@ -13,7 +13,15 @@ export default async function AnalyticsPage({ params }: { params: Promise<{ id: 
     where: { id, userId },
     include: {
       theme: true,
-      responses: true,
+      responses: {
+        select: {
+          id: true,
+          action: true,
+          device: true,
+          browser: true,
+          createdAt: true,
+        },
+      },
     }
   });
 

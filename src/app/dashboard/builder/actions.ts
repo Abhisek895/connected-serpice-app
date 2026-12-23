@@ -107,7 +107,10 @@ export async function uploadMedia(eventId: string, formData: FormData) {
 }
 
 async function generateUserSlug(userId: string, demoId?: string): Promise<string> {
-  const user = await prisma.user.findUnique({ where: { id: userId } });
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { name: true, email: true },
+  });
   const rawPrefix = user?.name || user?.email?.split("@")[0] || "user";
   const userPrefix = rawPrefix.toLowerCase().replace(/[^a-z0-9]/g, "").substring(0, 14) || "user";
   const cleanDemo = demoId ? demoId.toLowerCase().replace(/[^a-z0-9-]/g, "") : "";
@@ -301,7 +304,10 @@ export async function createInstantEventFromTemplate(themeName: string, title?: 
     ...(extraData || {})
   };
 
-  const creatorUser = await prisma.user.findUnique({ where: { id: userId } });
+  const creatorUser = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { plan: true, role: true },
+  });
   const isPremiumCreator = creatorUser?.plan === "PREMIUM" || creatorUser?.role === "super_admin";
 
   let expiresAt: Date | null = null;

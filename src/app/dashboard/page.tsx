@@ -19,7 +19,7 @@ export default async function DashboardPage() {
   }
   const dbUser = await prisma.user.findUnique({
     where: { id: userId },
-    select: { plan: true, role: true, email: true },
+    select: { plan: true, role: true, email: true, walletBalance: true },
   });
   const isPremiumUser = dbUser?.plan === "PREMIUM" || dbUser?.role === "super_admin";
 
@@ -119,7 +119,18 @@ export default async function DashboardPage() {
 
   const events = await prisma.event.findMany({
     where: { userId },
-    include: { theme: true, responses: true },
+    include: {
+      theme: true,
+      responses: {
+        select: {
+          id: true,
+          action: true,
+          device: true,
+          browser: true,
+          createdAt: true,
+        },
+      },
+    },
     orderBy: { createdAt: "desc" }
   });
 
