@@ -10,6 +10,7 @@ export async function getOrCreateGuestUser() {
   try {
     const existing = await prisma.user.findUnique({
       where: { email: GUEST_USER_EMAIL },
+      select: { id: true, email: true, name: true, role: true, plan: true },
     });
     if (existing) return existing;
 
@@ -22,11 +23,13 @@ export async function getOrCreateGuestUser() {
         role: "GUEST",
         plan: "GUEST",
       },
+      select: { id: true, email: true, name: true, role: true, plan: true },
     });
   } catch (error) {
     console.warn("[getOrCreateGuestUser] Upsert race or error, falling back to findUnique:", error);
     const fallback = await prisma.user.findUnique({
       where: { email: GUEST_USER_EMAIL },
+      select: { id: true, email: true, name: true, role: true, plan: true },
     });
     if (fallback) return fallback;
     throw error;

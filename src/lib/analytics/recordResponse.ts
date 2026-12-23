@@ -40,7 +40,8 @@ export async function recordResponse(params: RecordResponseParams) {
 
     // Check if it's new before upserting
     const existing = await prisma.response.findUnique({
-      where: { idempotencyKey }
+      where: { idempotencyKey },
+      select: { id: true },
     });
     // If it's a new entry OR we are attaching new metadata (like a recipientNote), treat it as "new" to trigger notifications
     const isNew = !existing || !!metadata;
