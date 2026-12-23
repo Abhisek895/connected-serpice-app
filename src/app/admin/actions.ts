@@ -240,36 +240,49 @@ export async function getAdminLocationAnalytics(days = 30) {
   const recipientWhere = { action: "VIEWED", isHuman: true, createdAt: { gte: since } };
   const senderWhere = { createdAt: { gte: since } };
 
-  const [recipientViews, locatedRecipientViews, newSenders, locatedSenders, recipientGroups, senderGroups, recipientCountryGroups, senderCountryGroups] = await Promise.all([
-    prisma.response.count({ where: recipientWhere }),
-    prisma.response.count({ where: { ...recipientWhere, country: { not: null } } }),
-    prisma.user.count({ where: senderWhere }),
-    prisma.user.count({ where: { ...senderWhere, signupCountry: { not: null } } }),
-    prisma.response.groupBy({
-      by: ["country", "city", "latitude", "longitude"],
-      where: { ...recipientWhere, country: { not: null } },
-      _count: { country: true },
-      orderBy: { _count: { country: "desc" } },
-      take: 100,
-    }),
-    prisma.user.groupBy({
-      by: ["signupCountry", "signupCity", "signupLatitude", "signupLongitude"],
-      where: { ...senderWhere, signupCountry: { not: null } },
-      _count: { signupCountry: true },
-      orderBy: { _count: { signupCountry: "desc" } },
-      take: 100,
-    }),
-    prisma.response.groupBy({
-      by: ["country"],
-      where: { ...recipientWhere, country: { not: null } },
-      _count: { country: true },
-    }),
-    prisma.user.groupBy({
-      by: ["signupCountry"],
-      where: { ...senderWhere, signupCountry: { not: null } },
-      _count: { signupCountry: true },
-    }),
-  ]);
+  let recipientViews = 0;
+  let locatedRecipientViews = 0;
+  let newSenders = 0;
+  let locatedSenders = 0;
+  let recipientGroups: Array<{ country: string | null; city: string | null; latitude: number | null; longitude: number | null; _count: { country: number } }> = [];
+  let senderGroups: Array<{ signupCountry: string | null; signupCity: string | null; signupLatitude: number | null; signupLongitude: number | null; _count: { signupCountry: number } }> = [];
+  let recipientCountryGroups: Array<{ country: string | null; _count: { country: number } }> = [];
+  let senderCountryGroups: Array<{ signupCountry: string | null; _count: { signupCountry: number } }> = [];
+
+  try {
+    [recipientViews, locatedRecipientViews, newSenders, locatedSenders, recipientGroups, senderGroups, recipientCountryGroups, senderCountryGroups] = await Promise.all([
+      prisma.response.count({ where: recipientWhere }),
+      prisma.response.count({ where: { ...recipientWhere, country: { not: null } } }),
+      prisma.user.count({ where: senderWhere }),
+      prisma.user.count({ where: { ...senderWhere, signupCountry: { not: null } } }),
+      prisma.response.groupBy({
+        by: ["country", "city", "latitude", "longitude"],
+        where: { ...recipientWhere, country: { not: null } },
+        _count: { country: true },
+        orderBy: { _count: { country: "desc" } },
+        take: 100,
+      }),
+      prisma.user.groupBy({
+        by: ["signupCountry", "signupCity", "signupLatitude", "signupLongitude"],
+        where: { ...senderWhere, signupCountry: { not: null } },
+        _count: { signupCountry: true },
+        orderBy: { _count: { signupCountry: "desc" } },
+        take: 100,
+      }),
+      prisma.response.groupBy({
+        by: ["country"],
+        where: { ...recipientWhere, country: { not: null } },
+        _count: { country: true },
+      }),
+      prisma.user.groupBy({
+        by: ["signupCountry"],
+        where: { ...senderWhere, signupCountry: { not: null } },
+        _count: { signupCountry: true },
+      }),
+    ]);
+  } catch (err) {
+    console.error("getAdminLocationAnalytics failed:", err);
+  }
 
   const recipientLocations = recipientGroups.map((group) => ({
     country: group.country,
