@@ -55,6 +55,7 @@ export async function POST(req: Request) {
     // Confirm user exists
     const user = await prisma.user.findUnique({
       where: { email: cleanEmail },
+      select: { id: true },
     });
 
     if (!user) {
@@ -71,6 +72,7 @@ export async function POST(req: Request) {
     await prisma.user.update({
       where: { id: user.id },
       data: { password: hashedPassword },
+      select: { id: true },
     });
 
     // Delete used token to prevent any replay

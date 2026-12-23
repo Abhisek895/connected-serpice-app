@@ -17,7 +17,10 @@ export default async function DashboardPage() {
   if (!userId) {
     redirect("/login");
   }
-  const dbUser = await prisma.user.findUnique({ where: { id: userId } });
+  const dbUser = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { plan: true, role: true, email: true },
+  });
   const isPremiumUser = dbUser?.plan === "PREMIUM" || dbUser?.role === "super_admin";
 
   // ── Auto-claim any guest event in cookies & auto-reconcile pending payments ─

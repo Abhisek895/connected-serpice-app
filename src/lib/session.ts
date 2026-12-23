@@ -15,7 +15,10 @@ export async function getCurrentUser(): Promise<{
   let image = session?.user?.image;
 
   if (!userId && email) {
-    const dbUser = await prisma.user.findUnique({ where: { email } });
+    const dbUser = await prisma.user.findUnique({
+      where: { email },
+      select: { id: true },
+    });
     if (dbUser) {
       userId = dbUser.id;
     }

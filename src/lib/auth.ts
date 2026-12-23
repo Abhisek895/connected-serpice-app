@@ -20,7 +20,15 @@ export const authOptions: AuthOptions = {
         }
 
         const user = await prisma.user.findUnique({
-          where: { email: credentials.email.toLowerCase().trim() }
+          where: { email: credentials.email.toLowerCase().trim() },
+          select: {
+            id: true,
+            email: true,
+            name: true,
+            image: true,
+            password: true,
+            role: true,
+          },
         });
 
         if (!user || !user.password) {
@@ -104,6 +112,7 @@ export const authOptions: AuthOptions = {
             platform: finalPlatform,
             ...(referredById ? { referredById } : {})
           } as any,
+          select: { id: true },
         });
       } catch (e) {
         console.error("Failed to set platform/referral on Google user create:", e);
@@ -124,7 +133,8 @@ export const authOptions: AuthOptions = {
       if (token.sub) {
         try {
           const dbUser = await prisma.user.findUnique({
-            where: { id: token.sub as string }
+            where: { id: token.sub as string },
+            select: { role: true, plan: true },
           });
           if (dbUser) {
             token.role = dbUser.role || "USER";

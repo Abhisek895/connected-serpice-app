@@ -19,6 +19,7 @@ export async function POST(req: Request) {
     // Check if user exists
     const user = await prisma.user.findUnique({
       where: { email: cleanEmail },
+      select: { id: true, role: true },
     });
 
     if (!user) {
