@@ -412,7 +412,14 @@ export async function getAdminReports() {
   const responses = await prisma.response.findMany({
     orderBy: { createdAt: "desc" },
     take: 100,
-    include: {
+    select: {
+      id: true,
+      action: true,
+      device: true,
+      browser: true,
+      country: true,
+      city: true,
+      createdAt: true,
       event: {
         select: {
           slug: true,
